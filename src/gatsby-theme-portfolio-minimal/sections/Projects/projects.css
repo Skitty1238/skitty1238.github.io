@@ -1,197 +1,209 @@
 .Projects {
-    display: flex;
-    flex-direction: row;
-    margin-top: -2rem;
+  display: flex;
+  flex-direction: row;
+  margin-top: -2rem;
 }
 
 .ProjectsContainer {
-    position: relative;
-    max-width: 1512px;
-    margin: 0 auto;
-  }
-  
+  position: relative;
+  max-width: 1512px;
+  margin: 0 auto;
+}
 
 .MoreProjects {
-    margin-top: 4rem;
-    text-align: center;
+  margin-top: 4rem;
+  text-align: center;
 }
 
-.SectionWrapper{
-    position: relative;
-}
-
-.Project--left .ImageWrapper,
-.Project:nth-of-type(odd) .ImageWrapper {
-  width: 100%;
-  max-width: 50%;     /* Or whatever the first image uses */
-  flex: 1;
+.SectionWrapper {
+  position: relative;
 }
 
 .RedPaintWrapper {
-    position: absolute;
-    top: 8.5%;
-    right: -15%;
-    width: 250px;
-    height: 250px;
-    pointer-events: none;
-    z-index: 5;
+  position: absolute;
+  top: 8.5%;
+  right: -15%;
+  width: 250px;
+  height: 250px;
+  pointer-events: none;
+  z-index: 5;
 }
 
 .RedPaintImage {
-    width: 100%;
-    height: 100%;
-    background-image: url('/images/redPaint.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    transform: rotate(110deg);
+  width: 100%;
+  height: 100%;
+  background-image: url("/images/redPaint.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transform: rotate(110deg);
 }
 
 .YellowPaintWrapper {
-    position: absolute;
-    top: 24%;
-    left: -18%;
-    width: 250px;
-    height: 250px;
-    pointer-events: none;
-    z-index: 5;
+  position: absolute;
+  top: 24%;
+  left: -18%;
+  width: 250px;
+  height: 250px;
+  pointer-events: none;
+  z-index: 5;
 }
 
 .YellowPaintImage {
-    width: 100%;
-    height: 100%;
-    background-image: url('/images/yellowPaint.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    transform: rotate(-50deg);
+  width: 100%;
+  height: 100%;
+  background-image: url("/images/yellowPaint.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transform: rotate(-50deg);
 }
 
 .GreenPaintWrapper {
-    position: absolute;
-    top: 60.5%;
-    right: -15%;
-    width: 250px;
-    height: 250px;
-    pointer-events: none;
-    z-index: 5;
+  position: absolute;
+  top: 60.5%;
+  right: -15%;
+  width: 250px;
+  height: 250px;
+  pointer-events: none;
+  z-index: 5;
 }
 
 .GreenPaintImage {
-    width: 100%;
-    height: 100%;
-    background-image: url('/images/greenPaint.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    transform: rotate(-120deg);
+  width: 100%;
+  height: 100%;
+  background-image: url("/images/greenPaint.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transform: rotate(-120deg);
 }
 
 .BluePaintWrapper {
-    position: absolute;
-    top: 76%;
-    left: -16%;
-    width: 220px;
-    height: 220px;
-    pointer-events: none;
-    z-index: 5;
+  position: absolute;
+  top: 74.5%;
+  left: -16%;
+  width: 220px;
+  height: 220px;
+  pointer-events: none;
+  z-index: 5;
 }
 
 .BluePaintImage {
-    width: 100%;
-    height: 100%;
-    background-image: url('/images/bluePaint.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    transform: rotate(115deg);
+  width: 100%;
+  height: 100%;
+  background-image: url("/images/bluePaint.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transform: rotate(115deg);
+}
+
+.Projects .gatsby-image-wrapper {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.Projects .gatsby-image-wrapper:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
 }
 
 @media (min-width: 992px) {
-    .Projects {
-        flex-direction: column;
-        margin-top: 0;
-    }
-    .MoreProjects {
-        margin-top: 0;
-    }
-    .Projects > :last-child {
-        margin-bottom: 0 !important;
-    }
-}
-
-.Projects > :not(:first-child) .gatsby-image-wrapper {
-    box-shadow: 0 0 1.5rem rgba(20, 4, 0, 0.392);
-}
-
-.Projects > :not(:first-child) .gatsby-image-wrapper:hover {
-    box-shadow: 0 0 1.8rem rgba(20, 4, 0, 0.554);
-}
-
-@media (min-width: 992px) and (max-width: 1040px) {
-    .Projects .gatsby-image-wrapper {
-    max-width: 22.2rem;
+  .Projects {
+    flex-direction: column;
+    margin-top: 0;
+  }
+  .MoreProjects {
+    margin-top: 0;
+  }
+  .Projects > :last-child {
+    margin-bottom: 0 !important;
+  }
+  .Projects [class*="Project"] > a {
+    flex: 1.5;
+    min-width: 0;
+    max-width: 28rem;
     width: 100%;
-    flex: 1;
-    }
+  }
+  .Projects [class*="Project"] > a .gatsby-image-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 28rem;
+  }
 
-    /* .Projects > :nth-child(2) .gatsby-image-wrapper img {
-        object-fit: cover !important;
-        object-position: top left !important;
-    } */
+  .Projects > :nth-child(7) .gatsby-image-wrapper img {
+    object-fit: cover !important;
+    object-position: left center !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1100px) {
+  .Projects [class*="Project"] > a {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    box-sizing: border-box;
+  }
+
+  .Projects [class*="Project"] .gatsby-image-wrapper {
+    /* height: 21rem !important; */
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
 }
 
 @media (max-width: 992px) {
-    .RedPaintWrapper, .YellowPaintWrapper, .GreenPaintWrapper, .BluePaintWrapper {
-        visibility: hidden;
-    }
+  .RedPaintWrapper,
+  .YellowPaintWrapper,
+  .GreenPaintWrapper,
+  .BluePaintWrapper {
+    visibility: hidden;
+  }
 
-    .Projects > :nth-child(2) .gatsby-image-wrapper img {
-        object-fit: cover !important;
-        object-position: top left !important;
-    }
+  .Projects > :nth-child(2) .gatsby-image-wrapper img {
+    object-fit: cover !important;
+    object-position: top left !important;
+  }
 }
 
-
 @media (max-width: 1320px) {
-    
+  .RedPaintImage {
+    transform: rotate(160deg);
+  }
 
-    .RedPaintImage {
-        transform: rotate(160deg);
-    }
+  .RedPaintWrapper {
+    top: 8.5%;
+    right: 1%;
+  }
 
-    .RedPaintWrapper {
-        top: 8.5%;
-        right: 1%;
-    }
+  .YellowPaintWrapper {
+    width: 220px;
+    height: 220px;
+    top: 22.5%;
+    left: 7%;
+  }
 
-    .YellowPaintWrapper {
-        width: 220px;
-        height: 220px;
-        top: 21.5%;
-        left: 7%;
-    }
-    
-    .YellowPaintImage {
-        transform: rotate(-10deg);
-    }
+  .YellowPaintImage {
+    transform: rotate(-10deg);
+  }
 
-    .GreenPaintWrapper {
-        top: 60.5%;
-        right: -2%;
-    }
-    
-    .GreenPaintImage {
-        transform: rotate(-20deg);
-    }
+  .GreenPaintWrapper {
+    top: 60.5%;
+    right: -2%;
+  }
 
-    .BluePaintWrapper {
-        top: 74.2%;
-        left: 24%;
-    }
-    
-    .BluePaintImage {
-        transform: rotate(200deg);
-    }
+  .GreenPaintImage {
+    transform: rotate(-20deg);
+  }
 
+  .BluePaintWrapper {
+    top: 73.5%;
+    left: 24%;
+  }
+
+  .BluePaintImage {
+    transform: rotate(200deg);
+  }
 }

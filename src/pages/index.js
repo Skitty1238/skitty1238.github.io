@@ -18,7 +18,7 @@ export default function IndexPage() {
         <HeroSection sectionId="hero" />
         {/* <ArticlesSection sectionId="articles" heading="Latest Articles" sources={['Medium']} /> */}
         <AboutSection sectionId="about" heading="About Me" />
-        <InterestsSection sectionId="skills" heading="Skills" />
+        <InterestsSection sectionId="skills" heading="My Toolkit" />
         <ProjectsSection sectionId="projects" heading="Projects" />
         {/* <ContactSection sectionId="contact" heading="Contact Me" /> */}
       </Page>

@@ -1,775 +1,268 @@
-@keyframes gradientShift {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
-  
-  .Interests {
-    display: grid;
-    grid-template-columns: repeat(1, 15rem);
-    grid-auto-flow: row;
-    column-gap: 1rem;
-    row-gap: 1rem;
-  }
-  
-  /* Base button style */
+.Interests {
+  --wave-size: 3600px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 1rem;
+  row-gap: 0.4rem;
+
+  animation: toolkitWave 15s linear infinite;
+}
+
+.Interests > .InterestCategory {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1rem 0 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.Interests > .InterestCategory:first-child {
+  margin-top: 0;
+}
+
+/* ==============================
+   Skill cards
+   ============================== */
+
 .Interest {
-    width: 13.5rem;
-    height: 3rem;
-    display: inline-flex;
-    justify-content: flex-start;
-    align-items: center;
-    padding: 1rem;
-    border-radius: var(--border-radius);
-    background: var(--card-background-color);
-    color: #111;
-    border: 5px solid #000;
-    font-weight: 500;
-    transition: all 0.25s ease;
-    cursor: pointer;
-    /* border: 3.5px solid #67321b; */
-    border: none;
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.06);
-  }
-  
-  .Interest:hover {
-    transform: scale(1.05) rotate(-1deg);
-  } 
-  
-  @keyframes spin {
-    0% { transform: translateY(-50%) rotate(0deg); }
-    100% { transform: translateY(-50%) rotate(360deg); }
-  }
-  @keyframes fadeDown {
-    0% {
-      opacity: 0;
-      transform: translateY(-30px) rotate(var(--rot, 0deg));
-    }
-    100% {
-      opacity: 0.8;
-      transform: translateY(0) rotate(var(--rot, 0deg));
-    }
+  width: 100%;
+  height: 3rem;
+
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  border: 3.5px solid rgba(101, 57, 36, 0.5);
+
+  color: #0b0b0b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: default;
+
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.06);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+  background-image: repeating-linear-gradient(
+    135deg,
+    #9a6145 0%,
+    #9a6145 4%,
+    #b47a4c 10%,
+    #d6a575 20%,
+    #fad8a4 34%,
+    #d6a575 42%,
+    #b47a4c 46%,
+    #9a6145 50%
+  );
+
+  background-size: var(--wave-size) var(--wave-size);
+  background-repeat: repeat;
+
+  background-position:
+    calc(var(--toolkit-wave) - var(--tile-x, 0px))
+    calc(0px - var(--tile-y, 0px));
+
+  background-origin: border-box;
+  background-clip: padding-box;
+}
+
+.Interest:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+/* ==============================
+   Shared gradient animation
+   ============================== */
+
+@property --toolkit-wave {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@keyframes toolkitWave {
+  from {
+    --toolkit-wave: 0px;
   }
 
-  .LeavesWrapper{
-    height: 1px;
-    position: relative;
-
+  to {
+    --toolkit-wave: calc(0px - var(--wave-size));
   }
-  
-  .Leaf {
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    pointer-events: none;
-    z-index: 10;
+}
+
+/* ==============================
+   Icons
+   ============================== */
+
+.Icon {
+  margin-right: 0.75rem;
+  filter: grayscale(20%) brightness(1.05);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.FallbackIcon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.Interest:hover .Icon {
+  transform: rotate(4deg) scale(1.1);
+}
+
+/* ==============================
+   Load more
+   ============================== */
+
+.loadMore {
+  grid-column: 1 / -1;
+}
+
+.Interests button {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0.75rem 0;
+}
+
+/* ==============================
+   Decorative leaves
+   ============================== */
+
+.LeavesWrapper {
+  height: 1px;
+  position: relative;
+}
+
+.Leaf {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+
+  transform: rotate(var(--rot, 0deg));
+}
+
+@keyframes fadeDown {
+  from {
     opacity: 0;
-    transform: rotate(var(--rot, 0deg));
-  }
-  
-  .fade-down {
-    animation-name: fadeDown;
-    animation-duration: 0.8s;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease-out;
-  }
-  
-  /* Keep animation-delay in each leaf class */
-  .LeafLeft1 {
-    top: -13000%;
-    left: -200px;
-    background-image: url('../../../../content/images/leaves/leafGreen.png');
-    --rot: 20deg;
-    animation-delay: 0.1s;
-  }
-  
-  .LeafLeft2 {
-    top: 500%;
-    left: -130px;
-    background-image: url('../../../../content/images/leaves/leafRed.png');
-    --rot: 20deg;
-    animation-delay: 0.2s;
-  }
-  
-  .LeafLeft3 {
-    top: 15000%;
-    left: -195px;
-    background-image: url('../../../../content/images/leaves/leafOrange.png');
-    --rot: 15deg;
-    animation-delay: 0.3s;
-  }
-  
-  .LeafLeft4 {
-    top: 28000%;
-    left: -140px;
-    background-image: url('../../../../content/images/leaves/leafRed.png');
-    --rot: -25deg;
-    animation-delay: 0.4s;
-  }
-  
-  .LeafRight1 {
-    top: -6000%;
-    right: -200px;
-    background-image: url('../../../../content/images/leaves/leafOrange.png');
-    --rot: -20deg;
-    animation-delay: 0.1s;
-  }
-  
-  .LeafRight2 {
-    top: 8000%;
-    right: -130px;
-    background-image: url('../../../../content/images/leaves/leafYellow.png');
-    --rot: 10deg;
-    animation-delay: 0.2s;
-  }
-  
-  .LeafRight3 {
-    top: 19000%;
-    right: -195px;
-    background-image: url('../../../../content/images/leaves/leafGreen.png');
-    --rot: -25deg;
-    animation-delay: 0.3s;
-  }
-  
-  .LeafRight4 {
-    top: 30000%;
-    right: -140px;
-    background-image: url('../../../../content/images/leaves/leafOrange.png');
-    --rot: -70deg;
-    animation-delay: 0.4s;
-  }
-  
-  
-  
-  .Icon {
-    margin-right: 0.75rem;
-    filter: grayscale(20%) brightness(1.05);
-    transition: transform 0.3s ease;
-  }
-  
-  .Interest:hover .Icon {
-    transform: rotate(4deg) scale(1.1);
+    transform: translateY(-30px) rotate(var(--rot, 0deg));
   }
 
-  @media (min-width: 0px) {
-    .Interests {
-      grid-template-columns: repeat(1, 1fr);
-    }
-    .Interest {
-        width: 100%;
-        max-width: none;
-    }
+  to {
+    opacity: 0.8;
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+}
 
-    .Interests button {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        margin: 0.75rem 0;
-      }
+.fade-down {
+  animation: fadeDown 0.8s ease-out forwards;
+}
 
+.LeafLeft1 {
+  top: -20px;
+  left: -200px;
+  background-image: url("../../../../content/images/leaves/leafGreen.png");
+  --rot: 20deg;
+  animation-delay: 0.1s;
+}
 
-  .Interest:nth-child(1)  {  /* darkest */
-    background: linear-gradient(270deg, #985e4b, #8f5947);
-    background-size: 400% 400%;
-    animation: gradientShift 4s ease-in-out infinite;
-    border: 3.5px solid #6b4235;
-  }
-  
-  .Interest:nth-child(2)  {
-    background: linear-gradient(270deg, #a26a52, #985e4b);
-    background-size: 400% 400%;
-    animation: gradientShift 5s ease-in-out infinite;
-    border: 3.5px solid #724638;
-  }
-  
-  .Interest:nth-child(3)  {
-    background: linear-gradient(270deg, #ab7559, #a16a51);
-    background-size: 400% 400%;
-    animation: gradientShift 6s ease-in-out infinite;
-    border: 3.5px solid #784b3c;
-  }
-  
-  .Interest:nth-child(4)  {
-    background: linear-gradient(270deg, #b17d61, #ab7458);
-    background-size: 400% 400%;
-    animation: gradientShift 4s ease-in-out infinite;
-    border: 3.5px solid #7f4f3f;
-  }
-  
-  .Interest:nth-child(5)  {
-    background: linear-gradient(270deg, #b98768, #b47e5f);
-    background-size: 400% 400%;
-    animation: gradientShift 5s ease-in-out infinite;
-    border: 3.5px solid #835546;
-  }
-  
-  .Interest:nth-child(6)  {
-    background: linear-gradient(270deg, #c1916f, #bd8866);
-    background-size: 400% 400%;
-    animation: gradientShift 6s ease-in-out infinite;
-    border: 3.5px solid #895a49;
-  }
-  
-  .Interest:nth-child(7)  {
-    background: linear-gradient(270deg, #c99b76, #c1916f);
-    background-size: 400% 400%;
-    animation: gradientShift 4s ease-in-out infinite;
-    border: 3.5px solid #8e5f4d;
-  }
-  
-  .Interest:nth-child(8)  {
-    background: linear-gradient(270deg, #d1a57d, #c99b76);
-    background-size: 400% 400%;
-    animation: gradientShift 5s ease-in-out infinite;
-    border: 3.5px solid #946552;
-  }
-  
-  .Interest:nth-child(9)  {
-    background: linear-gradient(270deg, #d9af84, #d1a57d);
-    background-size: 400% 400%;
-    animation: gradientShift 6s ease-in-out infinite;
-    border: 3.5px solid #9a6a57;
-  }
-  
-  .Interest:nth-child(10) {
-    background: linear-gradient(270deg, #e1b98b, #d9af84);
-    background-size: 400% 400%;
-    animation: gradientShift 4s ease-in-out infinite;
-    border: 3.5px solid #9f705d;
-  }
-  
-  .Interest:nth-child(11) {
-    background: linear-gradient(270deg, #e8c294, #e1b98b);
-    background-size: 400% 400%;
-    animation: gradientShift 5s ease-in-out infinite;
-    border: 3.5px solid #a57663;
-  }
-  
-  .Interest:nth-child(12) {
-    background: linear-gradient(270deg, #edc99b, #e8c294);
-    background-size: 400% 400%;
-    animation: gradientShift 6s ease-in-out infinite;
-    border: 3.5px solid #ab7c68;
-  }
-  
-  .Interest:nth-child(13) {
-    background: linear-gradient(270deg, #f1cfa1, #edc99b);
-    background-size: 400% 400%;
-    animation: gradientShift 4s ease-in-out infinite;
-    border: 3.5px solid #b0826d;
-  }
-  
-  .Interest:nth-child(14) {
-    background: linear-gradient(270deg, #f5d5a7, #f1cfa1);
-    background-size: 400% 400%;
-    animation: gradientShift 5s ease-in-out infinite;
-    border: 3.5px solid #b68872;
-  }
-  
-  .Interest:nth-child(15) {
-    background: linear-gradient(270deg, #f4d1a0, #dfad82);
-    background-size: 400% 400%;
-    animation: gradientShift 6s ease-in-out infinite;
-    border: 3.5px solid #bc8e78;
-  }
-  
-  .Interest:nth-child(16) {
-    background: linear-gradient(270deg, #f6d4a2, #e1b084);
-    background-size: 400% 400%;
-    animation: gradientShift 4s ease-in-out infinite;
-    border: 3.5px solid #c2947d;
-  }
-  
-  .Interest:nth-child(17) {
-    background: linear-gradient(270deg, #f7d7a4, #e3b385);
-    background-size: 400% 400%;
-    animation: gradientShift 5s ease-in-out infinite;
-    border: 3.5px solid #c89a82;
-  }
-  
-  .Interest:nth-child(18) {
-    background: linear-gradient(270deg, #f9daa5, #e5b685);
-    background-size: 400% 400%;
-    animation: gradientShift 6s ease-in-out infinite;
-    border: 3.5px solid #cfa087;
-  }
-  
-  .Interest:nth-child(19) {
-    background: linear-gradient(270deg, #fbdca6, #e7b985);
-    background-size: 400% 400%;
-    animation: gradientShift 4s ease-in-out infinite;
-    border: 3.5px solid #d5a68d;
-  }
-  
-  .Interest:nth-child(20) {  /* lightest target tile */
-    background: linear-gradient(270deg, #fcd8a6, #eab27c);
-    background-size: 400% 400%;
-    animation: gradientShift 5s ease-in-out infinite;
-    border: 3.5px solid #c48f5b;
-  }
-  
-    
-  }
-  
-  @media (min-width: 520px) {
-    .Interests {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .Interest {
-        width: 100%;
-        max-width: none;
-    }
+.LeafLeft2 {
+  top: 115px;
+  left: -130px;
+  background-image: url("../../../../content/images/leaves/leafRed.png");
+  --rot: 20deg;
+  animation-delay: 0.2s;
+}
 
-    /* Row 1 — darkest → lighter */
-    .Interest:nth-child(1)  {
-        background: linear-gradient(270deg, #a96e58, #8f5947);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #562e1e;
-    }
-    .Interest:nth-child(2)  {
-        background: linear-gradient(270deg, #cd9270, #a36b55);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #703a23;
-    }
-    
-    /* Row 2 */
-    .Interest:nth-child(3)  {
-        background: linear-gradient(270deg, #c9956f, #b07a5e);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #75492a;
-    }
-    .Interest:nth-child(4)  {
-        background: linear-gradient(270deg, #d89b6a, #c28b6d);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #875132;
-    }
-    
-    /* Row 3 */
-    .Interest:nth-child(5)  {
-        background: linear-gradient(270deg, #cba078, #a96e58);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #703a25;
-    }
-    .Interest:nth-child(6)  {
-        background: linear-gradient(270deg, #e1aa81, #c9956f);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #905c36;
-    }
-    
-    /* Row 4 */
-    .Interest:nth-child(7)  {
-        background: linear-gradient(270deg, #e6ac84, #cd9270);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #8d502d;
-    }
-    .Interest:nth-child(8)  {
-        background: linear-gradient(270deg, #eab27c, #d89b6a);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #a96b3f;
-    }
-    
-    /* Row 5 */
-    .Interest:nth-child(9)  {
-        background: linear-gradient(270deg, #e7b88d, #cba078);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #a16b3e;
-    }
-    .Interest:nth-child(10) {
-        background: linear-gradient(270deg, #edbb88, #e5aa7a);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #b37853;
-    }
-    
-    /* Row 6 */
-    .Interest:nth-child(11) {
-        background: linear-gradient(270deg, #f3c8a1, #e1aa81);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #ad7349;
-    }
-    .Interest:nth-child(12) {
-        background: linear-gradient(270deg, #f7cda2, #e6ac84);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #af7343;
-    }
-    
-    /* Row 7 */
-    .Interest:nth-child(13) {
-        background: linear-gradient(270deg, #f8cfa0, #edbb88);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #c79463;
-    }
-    .Interest:nth-child(14) {
-        background: linear-gradient(270deg, #f5d4ae, #e7b88d);
-        background-size: 400% 400%;
-        animation: gradientShift 3s ease-in-out infinite;
-        border: 3.5px solid #c88e57;
-    }
-    
-    /* Row 8 */
-    .Interest:nth-child(15) {
-        background: linear-gradient(270deg, #fcd8a6, #eab27c);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #c48f5b;
-    }
-    .Interest:nth-child(16) {
-        background: linear-gradient(270deg, #ffe5c0, #fcd8a6);
-        background-size: 400% 400%;
-        animation: gradientShift 3s ease-in-out infinite;
-        border: 3.5px solid #d7af7d;
-    }
-    
-    /* Row 9 */
-    .Interest:nth-child(17) {
-        background: linear-gradient(270deg, #ffe5b4, #f8cfa0);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #dab07f;
-    }
-    .Interest:nth-child(18) {
-        background: linear-gradient(270deg, #fce0b5, #f7cda2);
-        background-size: 400% 400%;
-        animation: gradientShift 3s ease-in-out infinite;
-        border: 3.5px solid #d8aa74;
-    }
-    
-    /* Row 10 — lightest */
-    .Interest:nth-child(19) {
-        background: linear-gradient(270deg, #fcecd2, #ffe5b4);
-        background-size: 400% 400%;
-        animation: gradientShift 3s ease-in-out infinite;
-        border: 3.5px solid #e2c79a;
-    }
-    .Interest:nth-child(20) {
-        background: linear-gradient(270deg, #fff0d9, #fcecd2);
-        background-size: 400% 400%;
-        animation: gradientShift 3s ease-in-out infinite;
-        border: 3.5px solid #ecd3aa;
-    }
-  
+.LeafLeft3 {
+  top: 260px;
+  left: -195px;
+  background-image: url("../../../../content/images/leaves/leafOrange.png");
+  --rot: 15deg;
+  animation-delay: 0.3s;
+}
+
+.LeafLeft4 {
+  top: 390px;
+  left: -140px;
+  background-image: url("../../../../content/images/leaves/leafRed.png");
+  --rot: -25deg;
+  animation-delay: 0.4s;
+}
+
+.LeafRight1 {
+  top: 40px;
+  right: -200px;
+  background-image: url("../../../../content/images/leaves/leafOrange.png");
+  --rot: -20deg;
+  animation-delay: 0.1s;
+}
+
+.LeafRight2 {
+  top: 180px;
+  right: -130px;
+  background-image: url("../../../../content/images/leaves/leafYellow.png");
+  --rot: 10deg;
+  animation-delay: 0.2s;
+}
+
+.LeafRight3 {
+  top: 290px;
+  right: -195px;
+  background-image: url("../../../../content/images/leaves/leafGreen.png");
+  --rot: -25deg;
+  animation-delay: 0.3s;
+}
+
+.LeafRight4 {
+  top: 400px;
+  right: -140px;
+  background-image: url("../../../../content/images/leaves/leafOrange.png");
+  --rot: -70deg;
+  animation-delay: 0.4s;
+}
+
+/* ==============================
+   Responsive layout
+   ============================== */
+
+@media (min-width: 520px) {
+  .Interests {
+    grid-template-columns: repeat(2, 1fr);
   }
-  
-  @media (min-width: 750px) {
-    .Interests {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .Interest {
-        width: 100%;
-        max-width: none;
-    }
+}
 
-    .Interest:nth-child(19) {
-        background: linear-gradient(270deg, #e7b08c, #f5ca95);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #d8986d;
-      } 
-      
-      .Interest:nth-child(18) {
-        background: linear-gradient(270deg, #b2865f, #9c6f51);
-        background: linear-gradient(270deg, #ffe5b4, #f8cfa0);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #b6986f;
-      }
-      
-      .Interest:nth-child(17) {
-        background: linear-gradient(270deg, #f2c58e, #f8cc98);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #bd8748;
-      }
-      
-      .Interest:nth-child(16) {
-        background: linear-gradient(270deg, #d1a182, #e4bc8b);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #c7875a;
-      }     
-      
-      .Interest:nth-child(15) {
-        background: linear-gradient(270deg, #f8cfa0, #edbb88);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #c79463;
-      }
-
-      .Interest:nth-child(14) {
-        background: linear-gradient(270deg, #d9a775, #f9c58a);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #a1784a;
-      }
-      
-      .Interest:nth-child(13) {
-        background: linear-gradient(270deg, #cea276, #cb976d);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #b37853;
-      }
-      
-      .Interest:nth-child(12) {
-        background: linear-gradient(270deg, #fcd8a6, #eab27c);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #c48f5b;
-      }
-      
-      .Interest:nth-child(11) {
-        background: linear-gradient(270deg, #eab27c, #d89b6a);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #a96b3f;
-      }
-      
-      .Interest:nth-child(10) {
-        background: linear-gradient(270deg, #d89b6a, #c28b6d);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #875132;
-      }
-      
-      .Interest:nth-child(9) {
-        background: linear-gradient(270deg, #f3c8a1, #e1aa81);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #ad7349;
-      }
-      
-      .Interest:nth-child(8) {
-        background: linear-gradient(270deg, #e1aa81, #c9956f);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #905c36;
-      }
-
-      .Interest:nth-child(7) {
-        background: linear-gradient(270deg, #c9956f, #b07a5e);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #75492a;
-      }
-
-      .Interest:nth-child(6) {
-        background: linear-gradient(270deg, #f7cda2, #e6ac84);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #af7343;
-      }
-      
-      
-      .Interest:nth-child(5) {
-        background: linear-gradient(270deg, #e6ac84, #cd9270);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #8d502d;
-      }
-      
-      .Interest:nth-child(4) {
-        background: linear-gradient(270deg, #cd9270, #a36b55);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #703a23;
-      }
-      
-      
-      .Interest:nth-child(3) {
-        background: linear-gradient(270deg, #e7b88d, #cba078);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #a16b3e;
-      }
-      
-      .Interest:nth-child(2) {
-        background: linear-gradient(270deg, #cba078, #a96e58);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #703a25;
-      }
-      
-      .Interest:nth-child(1) {
-        background: linear-gradient(270deg, #a96e58, #8f5947);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #562e1e;
-      }
-
+@media (min-width: 1100px) {
+  .Interests {
+    grid-template-columns: repeat(4, 13.5rem);
   }
-  
-  @media (min-width: 1100px) {
-    .Interests {
-      grid-template-columns: repeat(4, 13.5rem);
-    }
+}
 
-    .Interest:nth-child(20) {
-        background: linear-gradient(270deg, #fcecd2, #ffe5b4);
-        background-size: 400% 400%;
-        animation: gradientShift 3s ease-in-out infinite;
-        border: 3.5px solid #e2c79a;
-      }
-      
-      .Interest:nth-child(19) {
-        background: linear-gradient(270deg, #ffe5b4, #f8cfa0);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #dab07f;
-      }
-      
-      .Interest:nth-child(18) {
-        background: linear-gradient(270deg, #f8cfa0, #edbb88);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #c79463;
-      }
-      
-      .Interest:nth-child(17) {
-        background: linear-gradient(270deg, #edbb88, #e5aa7a);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #b37853;
-      }
-      
-      .Interest:nth-child(16) {
-        background: linear-gradient(270deg, #ffe5c0, #fcd8a6);
-        background-size: 400% 400%;
-        animation: gradientShift 3s ease-in-out infinite;
-        border: 3.5px solid #d7af7d;
-      }
-      
-      .Interest:nth-child(15) {
-        background: linear-gradient(270deg, #fcd8a6, #eab27c);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #c48f5b;
-      }
-      
-      .Interest:nth-child(14) {
-        background: linear-gradient(270deg, #eab27c, #d89b6a);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #a96b3f;
-      }
-      
-      .Interest:nth-child(13) {
-        background: linear-gradient(270deg, #d89b6a, #c28b6d);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #875132;
-      }
-      
-      .Interest:nth-child(12) {
-        background: linear-gradient(270deg, #f7e3c1, #f3c8a1);
-        background-size: 400% 400%;
-        animation: gradientShift 3s ease-in-out infinite;
-        border: 3.5px solid #cda177;
-      }
-      
-      .Interest:nth-child(11) {
-        background: linear-gradient(270deg, #f3c8a1, #e1aa81);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #ad7349;
-      }
-      
-      .Interest:nth-child(10) {
-        background: linear-gradient(270deg, #e1aa81, #c9956f);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #905c36;
-      }
-      
-      .Interest:nth-child(9) {
-        background: linear-gradient(270deg, #c9956f, #b07a5e);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #75492a;
-      }
-      
-      .Interest:nth-child(8) {
-        background: linear-gradient(270deg, #fce0b5, #f7cda2);
-        background-size: 400% 400%;
-        animation: gradientShift 3s ease-in-out infinite;
-        border: 3.5px solid #d8aa74;
-      }
-      
-      .Interest:nth-child(7) {
-        background: linear-gradient(270deg, #f7cda2, #e6ac84);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #af7343;
-      }
-      
-      .Interest:nth-child(6) {
-        background: linear-gradient(270deg, #e6ac84, #cd9270);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #8d502d;
-      }
-      
-      .Interest:nth-child(5) {
-        background: linear-gradient(270deg, #cd9270, #a36b55);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #703a23;
-      }
-      
-      .Interest:nth-child(4) {
-        background: linear-gradient(270deg, #f5d4ae, #e7b88d);
-        background-size: 400% 400%;
-        animation: gradientShift 3s ease-in-out infinite;
-        border: 3.5px solid #c88e57;
-      }
-      
-      .Interest:nth-child(3) {
-        background: linear-gradient(270deg, #e7b88d, #cba078);
-        background-size: 400% 400%;
-        animation: gradientShift 4s ease-in-out infinite;
-        border: 3.5px solid #a16b3e;
-      }
-      
-      .Interest:nth-child(2) {
-        background: linear-gradient(270deg, #cba078, #a96e58);
-        background-size: 400% 400%;
-        animation: gradientShift 5s ease-in-out infinite;
-        border: 3.5px solid #703a25;
-      }
-      
-      .Interest:nth-child(1) {
-        background: linear-gradient(270deg, #a96e58, #8f5947);
-        background-size: 400% 400%;
-        animation: gradientShift 6s ease-in-out infinite;
-        border: 3.5px solid #562e1e;
-      }
+@media (max-width: 1400px) {
+  .Leaf {
+    display: none;
   }
+}
 
-  @media (max-width: 1400px) {
-    .Leaf {
-        display: none;
-        visibility: hidden;
-      }
+@media (prefers-reduced-motion: reduce) {
+  .Interests {
+    animation: none;
   }
-
- 
-
+}

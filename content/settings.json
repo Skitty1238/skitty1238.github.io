@@ -1,13 +1,12 @@
 {
   "siteMetadata": {
     "language": "en",
-    "siteUrl": "https://gatsby-starter-portfolio-minimal-theme.netlify.app/",
+    "siteUrl": "https://skitty1238.github.io",
     "title": "Aarav Kumar's Portfolio",
     "titleTemplate": "Aarav Kumar's Portfolio",
     "description": "A website showcasing my skills, projects, and achievements.",
     "author": "Aarav Kumar",
     "avatar": "../content/images/leaves/leafRed.png",
-    "bio": "This biography will be used in the footer area of an article and can contain some more details about the author.",
     "social": {
       "github": "https://github.com/Skitty1238",
       "linkedin": "https://www.linkedin.com/in/aarav-kumar-657922283/",
@@ -20,7 +19,7 @@
     "navigation": {
       "header": [
         { "label": "About", "url": "/#about" },
-        { "label": "Skills", "url": "/#skills" },
+        { "label": "My Toolkit", "url": "/#skills" },
         { "label": "Projects", "url": "/#projects" },
         { "label": "GitHub", "url": "https://github.com/Skitty1238", "openNewTab": true}
       ],

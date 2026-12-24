@@ -51,7 +51,7 @@
     {
       "visible": true,
       "category": "🎨 UI/UX WEB DESIGN",
-      "title": "Hack@Brown 2025, 2026",
+      "title": "Hack@Brown 2025 – 2027",
       "description": "As lead designer for H@B, Brown's annual hackathon, I define and pitch a unique creative theme each year, and help bring it to life through a cohesive webpage and social media design. From designing 2D and 3D assets in Illustrator and Blender to building animated web prototypes in Figma, our team works to ensure that every element aligns with the hackathon's artistic vision.",
       "tags": ["Figma", "Illustrator", "Blender", "Animation", "Visual Storytelling"],
       "image": {
@@ -160,7 +160,8 @@
       "tags": ["React", "Next.js", "Typescript", "CMS Integration"],
       "image": {
         "src": "../../images/projects/PAB.png",
-        "alt": "Pottery at Brwon Website"
+        "alt": "Pottery at Brown Website",
+        "linkTo": "https://github.com/fullstackatbrown/project-pottery-at-brown"
       },
       "links": [
         {
@@ -177,7 +178,8 @@
       "tags": ["Unity XR", "Spatial Computing", "C#", "Data Visualization"],
       "image": {
         "src": "../../images/projects/water.jpg",
-        "alt": "AR Water Visualization App"
+        "alt": "AR Water Visualization App",
+        "linkTo":"/poster.pdf"
       },
       "links": [
         {

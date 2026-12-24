@@ -1,13 +1,17 @@
 ---
-imageSrc: "../../images/aarav.png"
+imageSrc: "../../images/aarav2.png"
 imageAlt: "Me in my favorite cafe in Providence with some croissants!"
 ---
 
-Hi, I'm **Aarav Kumar!** I'm a junior at Brown University, where I’m pursuing a BSc in Applied Math – Computer Science. I'm passionate about building creative tools that help people connect, express themselves, and access technology in more inclusive and mindful ways. My interests sit at the intersection of **design, accessibility, and software development**, with a special love for creative technologies and data visualization.
+Hi, I'm **Aarav Kumar!** I'm a senior at Brown University studying Applied Mathematics–Computer Science. My interests lie at the intersection of **product, design, and engineering**. I'm especially interested in educational technology, creative computing, and finding visual ways to make complex information more accessible.
 
-Outside of coding and math, here are a few things I love:
-- 🥐 **Croissant hunting.** I love exploring cafes in search of the perfect croissant... flaky, buttery, and slightly warm. My favorites are banana cinnamon or pistachio croissants.
 
-- 🎨 **Making art!** From designing websites to crocheting beluga whales, painting miniature watercolors to blowing glass ornaments, I’m always experimenting with new ways to <a href="https://www.instagram.com/artbyaaravv/" target="_blank" aria-label="External Link" style="color: var(--primary-color);"><u>be creative</u>.</a>
+<br>
 
-- 🌍 **Brown GRC**. As a lead analyst at Brown GRC, I help global non-profits scale  their impact. From Foodbank Singapore to Dear Em New Zealand, I’m passionate about supporting <a href="https://substack.com/@aaravkumar2" target="_blank" aria-label="External Link" style="color: var(--primary-color);"><u> mission-driven organizations</a></u> in making a difference.
+A few other things I love:
+
+- 🥐 **Croissant hunting.** Forever on the hunt for the perfect croissant. Za'atar and café au lait are my current favorites!
+
+- 🎨 **Making art!** I've crocheted beluga whales, painted miniature watercolors, hand-blown glass ornaments... I'll find any excuse to <a href="https://www.instagram.com/artbyaaravv/" target="_blank" rel="noopener noreferrer" aria-label="External Link" style="color: var(--primary-color);"><u>be creative</u></a> :)
+
+- 🥽 **Exploring immersive technologies.** From building augmented reality experiences to teaching data visualization in VR, I love exploring new ways to interact with information.
