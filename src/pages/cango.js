@@ -1,155 +1,406 @@
-import { Page, Seo, Animation } from 'gatsby-theme-portfolio-minimal';
-import { Button, ButtonType } from 'gatsby-theme-portfolio-minimal/src/components/Button';
+import React from "react";
+import { Page, Seo } from "gatsby-theme-portfolio-minimal";
+import "./cango.css";
 
-import React from 'react';
-import './cango.css'
+function Screenshot({ src, alt, caption, eager = false }) {
+  return (
+    <figure className="cango-shot">
+      <a
+        href={src}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`View ${alt} at full size`}
+      >
+        <img
+          src={src}
+          alt={alt}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />
+      </a>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+function ScreenshotStack({ images }) {
+  const [main, detail] = images;
+
+  return (
+    <figure className="cango-shot cango-shot-stack">
+      <div className="cango-shot-stage">
+        {[main, detail].map((image, index) => (
+          <a
+            key={image.src}
+            className={index === 0 ? "cango-shot-main" : "cango-shot-detail"}
+            href={image.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${image.alt} at full size`}
+          >
+            <img src={image.src} alt={image.alt} loading="lazy" />
+          </a>
+        ))}
+      </div>
+
+      <figcaption>
+        {main.caption} {detail.caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+const painPoints = [
+  {
+    icon: "🔎",
+    title: "Information overload.",
+    description: "Relevant events were difficult to find.",
+  },
+  {
+    icon: "👥",
+    title: "Social uncertainty.",
+    description: "Students wanted to know who else was attending.",
+  },
+  {
+    icon: "📅",
+    title: "Forgetfulness.",
+    description: "Interesting events were easily forgotten.",
+  },
+  {
+    icon: "📣",
+    title: "Limited visibility.",
+    description: "Smaller clubs struggled to reach new audiences.",
+  },
+  {
+    icon: "🔒",
+    title: "Privacy.",
+    description: "Students wanted control over who could see their plans.",
+  },
+];
+
+const objectives = [
+  {
+    title: "Relevance",
+    description: "Help students discover events aligned with their interests.",
+  },
+  {
+    title: "Connection",
+    description: "Make attending events a more social experience.",
+  },
+  {
+    title: "Discoverability",
+    description: "Give student organizations better visibility.",
+  },
+];
+
+const decisions = [
+  {
+    title: "Balancing relevance with discovery",
+    description:
+      "We designed a recommendation system that ranks events based on student interests, friend activity, and feedback from past events. The Try Something New feature complements personalization by encouraging students to explore unfamiliar experiences.",
+    images: [
+      {
+        src: "/images/CanGo/1.png",
+        alt: "CanGo personalized event recommendations",
+        caption: "Personalized event discovery.",
+      },
+      {
+        src: "/images/CanGo/3.png",
+        alt: "CanGo profile customization",
+        caption: "Interest tags and event history inform recommendations.",
+      },
+    ],
+  },
+  {
+    title: "Making discovery social",
+    overlay: true,
+    description:
+      "We incorporated friend lists, attendance tracking, invitations, and opt-in matching to help students coordinate plans and form new connections through shared interests.",
+    images: [
+      {
+        src: "/images/CanGo/5.png",
+        alt: "CanGo friending interface",
+        caption: "Connecting with other students.",
+      },
+      {
+        src: "/images/CanGo/8.png",
+        alt: "CanGo friends event activity",
+        caption: "Discovering events that friends are attending.",
+      },
+    ],
+  },
+  {
+    title: "From discovery to attendance",
+    description:
+      "Event details, RSVPs, personal event history, and Google Calendar integration bring the steps involved in planning to attend an event into one experience.",
+    images: [
+      {
+        src: "/images/CanGo/4.png",
+        alt: "CanGo event details and RSVP interface",
+        caption: "Event information, attendance, and calendar integration.",
+      },
+    ],
+  },
+  {
+    title: "Empowering event organizers",
+    overlay: true,
+    description:
+      "We enabled students and organizations to publish and categorize their own events, helping smaller communities reach relevant audiences without relying exclusively on university communications.",
+    images: [
+      {
+        src: "/images/CanGo/10.png",
+        alt: "CanGo event creation interface",
+        caption: "Creating and publishing campus events.",
+      },
+      {
+        src: "/images/CanGo/9.png",
+        alt: "CanGo event management interface",
+        caption: "Managing event information.",
+      },
+    ],
+  },
+];
+
+const nextSteps = [
+  {
+    title: "Event supply",
+    description:
+      "Automatically populate the feed with events from public calendars and student organization websites.",
+  },
+  {
+    title: "Moderation",
+    description:
+      "Introduce flagging and review mechanisms to prevent spam and inappropriate event listings.",
+  },
+  {
+    title: "Feedback",
+    description:
+      "Collect short post-event surveys to improve personalized recommendations.",
+  },
+  {
+    title: "Scalability",
+    description:
+      "Optimize feed ranking and friend recommendations as the user base grows.",
+  },
+];
 
 export default function CanGo() {
-    return (
-        <>
-            <Seo title="CanGo" />
-            <Page useSplashScreenAnimation>
-            <div className="cango-wrapper">
+  return (
+    <>
+      <Seo title="CanGo" />
 
-                <section>
-                    <h1>CanGo</h1>
-                    <h3>Discover Events. Meet People. Build Community.</h3>
-                    <p>My peers and I found ourselves constantly missing out on events—either because we never saw the emails or because they got buried in endless newsletters. We wanted to build something that made it easier for students like us to actually enjoy what our campus has to offer, without relying on manually checking dozens of calendars.</p>
-                    <p>So, four of us got together to build <strong>CanGo</strong>, a platform to make campus events more social, discoverable, and personalized for Brown and RISD students. Instead of getting overwhelmed by Events@Brown or missing word-of-mouth gatherings, students can now find what they care about—and who they'll enjoy it with.</p>
-                </section>
+      <Page useSplashScreenAnimation>
+        <article className="cango-wrapper">
+          {/* HERO */}
 
-                <section>
-                    <h2>Who It's For</h2>
-                    <ul>
-                        <li>📚 Students seeking tailored, interest-based event discovery</li>
-                        <li>🤝 Friends coordinating plans and meeting new people</li>
-                        <li>🎉 Event organizers aiming for better turnout and engagement</li>
-                    </ul>
-                    <img
-                        className="cango-image"
-                        src="/images/CanGo/homepage.png"
-                        alt="CanGo Landing Page"
-                    />
-                </section>
+          <header className="cango-hero">
+            <h1>
+              CanGo
+              <span className="cango-star star-1" aria-hidden="true" />
+              <span className="cango-star star-2" aria-hidden="true" />
+              <span className="cango-star star-3" aria-hidden="true" />
+              <span className="cango-star star-4" aria-hidden="true" />
+            </h1>
 
-                <section>
-                    <h2>Smart Event Recommendations</h2>
-                    <p>Our dynamic algorithm sorts events by matching your interests, number of friends attending, and your past feedback— so you always see what matters most. If you're feeling adventurous, you can also use the <em>Try Something New</em> feature to be recommended unqiue events you wouldn't normally attend! </p>
-                    <img
-                        className="cango-image"
-                        src="/images/CanGo/1.png"
-                        alt="CanGo Recommendation Feature"
-                    />
-                </section>
+            <p className="cango-tagline">
+              Find campus events worth going to, and people to go with.
+            </p>
 
-                <section>
-                    <h2>Personalized Profiles</h2>
-                    <p>Customize your profile with interest tags, a friend list, and past events. This powers your recommendations and helps others connect with you.</p>
-                    <img
-                        className="cango-image"
-                        src="/images/CanGo/3.png"
-                        alt="CanGo Profile Customization"
-                    />
-                </section>
+            <p className="cango-intro">
+              A personalized campus event discovery platform for Brown and RISD
+              students.
+            </p>
 
-                <section>
-                    <h2>Find Events with Friends, Old and New!</h2>
-                    <p>Quickly see which events friends are attending or invite them directly. Choose to match with others attending the same events and sharing your interests. You're always in control of who you connect with.</p>
+            <div className="cango-actions">
+              <a
+                href="https://github.com/Skitty1238/CanGo"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View GitHub ↗
+              </a>
 
-                    <div className="image-stack">
-                        <img
-                            className="cango-image"
-                            src="/images/CanGo/5.png"
-                            alt="CanGo Friending Feature"
-                        />
-                        <img
-                            className="overlay-image"
-                            src="/images/CanGo/8.png"
-                            alt="CanGo Find Friends' Events"
-                        />
-                    </div>
-
-                </section>
-
-                <section>
-                    <h2>Rich Event Pages</h2>
-                    <p>Click any event to view details, organizer info, tags, and which friends are attending. RSVP to events and instantly sync them to your Google Calendar—no manual entry needed.</p>
-                    <img
-                        className="cango-image"
-                        src="/images/CanGo/4.png"
-                        alt="CanGo Event Pages"
-                    />
-                </section>
-
-                <section>
-                    <h2>Post and Edit Events</h2>
-                    <p>Anyone can create their own events and tag them, helping smaller communities get visibility without relying on university bureaucracy.</p>
-                    <div className="image-stack">
-                    <img
-                            className="cango-image"
-                            src="/images/CanGo/10.png"
-                            alt="CanGo Event Creation Feature"
-                        />
-                        <img
-                                className="overlay-image"
-                                src="/images/CanGo/9.png"
-                                alt="CanGo Create Events Feature"
-                        />
-                    </div>
-                </section>
-
-                <section>
-                    <div className="side-by-side">      
-                        <img
-                            className="side-image"
-                            src="/images/CanGo/clerkerror.png"
-                            alt="CanGo Clerk Authentication"
-                        />
-                        <div className="text-content">
-                            <h2>Privacy & Safety</h2>
-                            <p>
-                                We used secure Clerk authentication so that only Brown/RISD email addresses can access CanGo. Your name is tied to your activity, and only friends can see your RSVPs and event history.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <h2>Challenges & Next Steps</h2>
-                    <p>While our prototype demonstrates the core features of CanGo, there are problems we would address before considering a full launch:</p>
-                    <ul>
-                        <li><strong>Moderation Tools:</strong> Right now, anyone can post any kind of event without oversight. We'd need a system for flagging, reviewing, or restricting inappropriate or spammy events to ensure safety and relevance.</li>
-                        <li><strong>Event Population:</strong> Our current setup relies heavily on user-submitted events. To prevent an empty feed, we plan to automatically populate events using web scraping from public calendars, student organization sites, and other sources.</li>
-                        <li><strong>Scalability & Performance:</strong> As usage grows, features like friend recommendations, smart RSVPs, and personalized feeds would need optimization for speed and scalability.</li>
-                        <li><strong>Better Feedback Loops:</strong> We'd also want more ways for users to provide tailored feedback with post-event questionnaires, helping us improve recommendations and trust signals.</li>
-                    </ul>
-                </section>
-
-                {/* <section>
-                    <h2>Our Team</h2>
-                    <ul>
-                        <li><strong>Christopher Ho</strong>, Class of 2027</li>
-                        <li><strong>Aarav Kumar</strong>, Class of 2027</li>
-                        <li><strong>Nathan Phan</strong>, Class of 2027</li>
-                        <li><strong>Grace Wang</strong>, Class of 2027</li>
-                    </ul>
-                </section> */}
-
-                <Animation className="MoreProjects" type="fadeIn">
-                    <div className="github-button">
-                    <Button
-                        type={ButtonType.LINK}
-                        externalLink={true}
-                        url="https://github.com/Skitty1238/CanGo"
-                        label="Visit on GitHub"
-                    />
-                    <p className="built-by">Built by Aarav Kumar, Christopher Ho, Grace Wang, and Nathan Phan</p>
-                    </div>
-                </Animation>
-
-
+              <a
+                href="https://www.figma.com/design/mzuq9gmke7iAjvfS4J8QGy/CanGo?node-id=0-1&p=f"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Figma ↗
+              </a>
             </div>
-            </Page>
-        </>
-    );
+
+            <Screenshot
+              src="/images/CanGo/homepage.png"
+              alt="CanGo homepage"
+              caption="The CanGo landing page."
+              eager
+            />
+
+            <dl className="cango-overview">
+              <div>
+                <dt>My role</dt>
+                <dd>
+                  User research, product scoping, UX/UI design, frontend
+                  development
+                </dd>
+              </div>
+
+              <div>
+                <dt>Tools</dt>
+                <dd>Figma, React, TypeScript, Java, Clerk</dd>
+              </div>
+            </dl>
+          </header>
+
+          {/* PROBLEM & RESEARCH */}
+
+          <section className="cango-section">
+            <div className="cango-prose">
+              <h2>The Problem</h2>
+
+              <p>
+                My peers and I kept missing campus events that got buried in
+                emails and newsletters. To better understand why, I interviewed
+                students across class years and members of student
+                organizations.
+              </p>
+
+              <ul className="cango-insights">
+                {painPoints.map((point) => (
+                  <li key={point.title}>
+                    <span aria-hidden="true">{point.icon}</span>
+                    <span>
+                      <strong>{point.title}</strong> {point.description}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* PRODUCT STRATEGY */}
+
+          <section className="cango-section">
+            <div className="cango-prose">
+              <h2>Product Strategy</h2>
+
+              <p>
+                We distilled these findings into three core product objectives
+                that guided feature prioritization and design.
+              </p>
+            </div>
+
+            <div className="cango-strategy">
+              {objectives.map((objective) => (
+                <div className="cango-objective" key={objective.title}>
+                  <h3>{objective.title}</h3>
+                  <p>{objective.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* PRODUCT DECISIONS */}
+
+          <section className="cango-section">
+            <div className="cango-prose">
+              <h2>Product Decisions</h2>
+
+              <p>
+                I translated our product requirements into interface designs and
+                developed the frontend, working with my teammates to integrate
+                the recommendation system and supporting functionality.
+              </p>
+            </div>
+
+            <div className="cango-decisions">
+              {decisions.map((decision) => (
+                <article className="cango-decision" key={decision.title}>
+                  <div className="cango-prose">
+                    <h3>{decision.title}</h3>
+                    <p>{decision.description}</p>
+                  </div>
+
+                  {decision.overlay ? (
+                    <ScreenshotStack images={decision.images} />
+                  ) : (
+                    <div
+                      className={
+                        decision.images.length > 1
+                          ? "cango-gallery cango-gallery-pair"
+                          : "cango-gallery"
+                      }
+                    >
+                      {decision.images.map((image) => (
+                        <Screenshot key={image.src} {...image} />
+                      ))}
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {/* PRIVACY */}
+
+          <section className="cango-section">
+            <div className="cango-trust cango-trust-layout">
+              <div>
+                <h2>Designing for Trust</h2>
+
+                <p>
+                  Sharing attendance plans and connecting with other students
+                  requires trust. We restricted access to Brown and RISD email
+                  addresses through Clerk authentication and limited visibility
+                  of RSVP activity and event history to friends.
+                </p>
+              </div>
+
+              <Screenshot
+                src="/images/CanGo/clerkerror.png"
+                alt="CanGo university email authentication"
+                caption="Access restricted to university email addresses."
+              />
+            </div>
+          </section>
+
+          {/* NEXT STEPS */}
+
+          <section className="cango-section">
+            <div className="cango-prose">
+              <h2>What's Needed Before Launch</h2>
+
+              <p>
+                Our working prototype brings together personalized discovery,
+                social coordination, and event publishing. There are several
+                areas I would prioritize before a wider launch.
+              </p>
+            </div>
+
+            <ol className="cango-next-steps">
+              {nextSteps.map((step) => (
+                <li key={step.title}>
+                  <strong>{step.title}.</strong> {step.description}
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* TEAM & NAVIGATION */}
+
+          <footer className="cango-footer">
+            <div>
+              <h3>Project Team</h3>
+
+              <p>Aarav Kumar · Christopher Ho · Grace Wang · Nathan Phan</p>
+            </div>
+
+            <a className="cango-back" href="/#projects">
+              Back to projects
+            </a>
+          </footer>
+        </article>
+      </Page>
+    </>
+  );
 }

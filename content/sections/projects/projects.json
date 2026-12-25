@@ -4,7 +4,7 @@
       "visible": true,
       "category": "📅 EVENTS APP",
       "title": "CanGo",
-      "description": "A web app for Brown + RISD students to search for and publicize student events, from karaoke nights to matcha making sessions. Includes a smart recommendation algorithm to recommend events based on personal interests, past event ratings, number of friends attending, and more. Click here to learn more!",
+      "description": "Campus events often get lost in emails and newsletters. CanGo helps Brown and RISD students discover events through personalized recommendations based on their interests, past ratings, and which friends are attending.",
       "tags": ["React", "HTML/CSS", "Java", "Typescript", "Clerk Auth", "Playwright Testing", "JUnit Testing"],
       "image": {
         "src": "../../images/projects/homepage.png",
@@ -30,7 +30,7 @@
       "visible": true,
       "category": "✏️ HYPERTEXT MEDIA",
       "title": "Dash Web App",
-      "description": "As a lead developer at Dash, a large-scale hypertext media app, I build tools that help users create, reflect, and stay organized. So far, my work has spanned AI-powered text augmentation to support better writing, building custom journaling tools with generative prompts, and dynamic task nodes that streamline personal workflows.",
+      "description": "As lead developer at Dash, I built AI-assisted writing, guided journaling, and dynamic task management features to help people create, reflect, and stay organized within a single workspace.",
       "tags": ["MERN Stack", "AI Integration", "Typescript", "HTML/CSS", "ProseMirror"],
       "image": {
         "src": "../../images/projects/dash.png",
@@ -50,9 +50,9 @@
     },
     {
       "visible": true,
-      "category": "🎨 UI/UX WEB DESIGN",
+      "category": "🎨 UI/UX + CREATIVE DIRECTION",
       "title": "Hack@Brown 2025 – 2027",
-      "description": "As lead designer for H@B, Brown's annual hackathon, I define and pitch a unique creative theme each year, and help bring it to life through a cohesive webpage and social media design. From designing 2D and 3D assets in Illustrator and Blender to building animated web prototypes in Figma, our team works to ensure that every element aligns with the hackathon's artistic vision.",
+      "description": "How do you give a hackathon its own personality? As Hack@Brown's design lead, I oversee the creative direction, and turn each annual theme into a cohesive visual identity across web, social media, and illustrated 2D and 3D assets.",
       "tags": ["Figma", "Illustrator", "Blender", "Animation", "Visual Storytelling"],
       "image": {
         "src": "../../images/projects/hab.jpeg",
@@ -78,7 +78,7 @@
       "visible": true,
       "category": "🖼️ NEURAL STYLE TRANSFER",
       "title": "Neural Canvas",
-      "description": "This project is a text-to-art image stylization system. When a user inputs an image and text prompt describing a desired theme, the system selects and blends artistic styles, using an ML model to apply the blended style to their image. Alongside building our image classification and neural transfer pipeline, we wrote a paper comparing different style application methods and model optimization techniques.",
+      "description": "This editing app lets users reimagine their images through text prompts describing a desired artistic theme. We built a machine learning pipeline that uses neural networks to extract, blend, and apply relevant artistic styles, and evaluated different optimization techniques for neural style transfer.",
       "tags": ["Computer Vision", "Machine Learning", "OpenAI CLIP", "Jupyter Notebook", "Python"],
       "image": {
         "src": "../../images/projects/neuralcanvas.png",
@@ -108,7 +108,7 @@
       "visible": true,
       "category": "🥽 AUGMENTED REALITY",
       "title": "Haptic Earthquake Visualization",
-      "description": "I built an AR app that visualizes earthquake data, combining map-based overlays with custom haptic (tactile) feedback to represent magnitude, depth, and geographic impact. I conducted a user study comparing multiple visualization variants— 2D vs. AR, haptic vs. non-haptic, focused vs. comprehensive— to analyze what UX components maximized engagement, recall, and comprehension in AR.",
+      "description": "I built an AR experience that makes earthquake data tangible through spatial visualization and tactile feedback. A comparative user study explored how immersion and haptics influence engagement, comprehension, and recall.",
       "tags": ["Unity XR", "Meta Haptics Studio", "C#", "Data Visualization"],
       "image": {
         "src": "../../images/projects/vr2.jpg",
@@ -130,7 +130,7 @@
       "visible": true,
       "category": "🚧 WEB DEVELOPMENT",
       "title": "Brown Student Radio",
-      "description": "As part of FullStack @ Brown, our team built a new website for Brown Student Radio. I communicated with the client to define their needs and design priorities, and helped implement key pages including About, Schedule, People, Blog, and Contact. I integrated Cosmic as a content management system to allow team members to update content without having to code, and set up authentication + protected access using Firebase.",
+      "description": "Brown Student Radio needed a website its team could maintain without writing code. I worked with the client to define requirements, develop key pages, and integrate a content management system with protected access.",
       "tags": ["React", "Typescript", "Next.js", "CMS Integration", "Firebase Auth"],
       "image": {
         "src": "../../images/projects/BSR.png",
@@ -156,7 +156,7 @@
       "visible": true,
       "category": "🚧 WEB DEVELOPMENT",
       "title": "Pottery at Brown",
-      "description": "At FullStack @ Brown, my team designed and developed a website for Pottery at Brown. I helped build dynamic pages for class listings, instructor bios, studio access, and contact info, and integrated Cosmic CMS to give the team control over their content. I also implemented authentication to manage admin-only editing privileges.",
+      "description": "Our team built a central hub for students to discover pottery classes, instructors, and studio resources, with an editable content management system that gives the organization control over its website.",
       "tags": ["React", "Next.js", "Typescript", "CMS Integration"],
       "image": {
         "src": "../../images/projects/PAB.png",
@@ -174,7 +174,7 @@
       "visible": true,
       "category": "🥽 AUGMENTED REALITY",
       "title": "Water Supply Data Visualization",
-      "description": "I built an AR app that visualizes household water availability across countries, using volumetric simulations to represent life-size water quantities. In a user study, I compared the AR version to existing charts and tables of the same data to study trade-offs between immersion and analytical clarity in spatialized data displays.",
+      "description": "What does household water availability actually look like? I created an AR experience representing water quantities at real-world scale, exploring the trade-offs between immersion and analytical clarity through a comparative user study.",
       "tags": ["Unity XR", "Spatial Computing", "C#", "Data Visualization"],
       "image": {
         "src": "../../images/projects/water.jpg",
