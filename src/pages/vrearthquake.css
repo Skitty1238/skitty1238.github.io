@@ -1,140 +1,783 @@
-/* Base wrapper + text styling */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+
+/* ==================================
+   Page foundation
+   ================================== */
 
 .vreq-wrapper {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 2rem;
-    line-height: 1.8;
-    font-size: 1.07rem;
+  --vreq-accent: #ac4b1b;
+  --vreq-text: #30241f;
+  --vreq-muted: #75635a;
+  --vreq-chocolate: #986e54;
+  --vreq-number: var(--vreq-chocolate);
+
+  --vreq-border: rgba(83, 51, 35, 0.17);
+  --vreq-panel: rgba(180, 122, 76, 0.08);
+  --vreq-panel-hover: rgba(180, 122, 76, 0.15);
+
+  --vreq-shadow: rgba(70, 35, 20, 0.09);
+  --vreq-prose-width: 960px;
+
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+
+  color: var(--vreq-text);
+  box-sizing: border-box;
+}
+
+body[data-theme="darkTheme"] .vreq-wrapper {
+  --vreq-accent: #b87a61;
+  --vreq-text: #f1e7de;
+  --vreq-muted: #c4b2a5;
+  --vreq-chocolate: #d0ac92;
+
+  --vreq-border: rgba(240, 218, 198, 0.18);
+  --vreq-panel: rgba(255, 230, 210, 0.07);
+  --vreq-panel-hover: rgba(255, 230, 210, 0.12);
+
+  --vreq-shadow: rgba(0, 0, 0, 0.26);
+}
+
+.vreq-wrapper *,
+.vreq-wrapper *::before,
+.vreq-wrapper *::after {
+  box-sizing: border-box;
+}
+
+.vreq-wrapper h1,
+.vreq-wrapper h2,
+.vreq-wrapper h3,
+.vreq-wrapper h4,
+.vreq-wrapper p {
+  margin: 0;
+  color: var(--vreq-text);
+}
+
+.vreq-wrapper p,
+.vreq-wrapper li {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.vreq-wrapper h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+
+.vreq-wrapper h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+.vreq-wrapper h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+
+.vreq-wrapper strong {
+  font-weight: 600;
+}
+
+.vreq-prose {
+  max-width: var(--vreq-prose-width);
+}
+
+.vreq-prose p + p,
+.vreq-decision p + p,
+.vreq-process-text p + p {
+  margin-top: 0.9rem;
+}
+
+/* ==================================
+   Hero
+   ================================== */
+
+.vreq-hero {
+  text-align: center;
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: 1.5rem;
+
+  animation: vreqEnter 0.65s ease-out both;
+}
+
+.vreq-wrapper .vreq-hero h1 {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+
+  color: var(--vreq-accent);
+
+  max-width: 1000px;
+  margin: 0 auto 1rem;
+}
+
+.vreq-wrapper .vreq-tagline {
+  max-width: 960px;
+
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+
+  margin: 0 auto 0.8rem;
+}
+
+.vreq-wrapper .vreq-intro {
+  color: var(--vreq-muted);
+  max-width: 900px;
+  margin: 0 auto 0rem;
+}
+
+.vreq-actions {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.vreq-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.65rem 1.15rem;
+  border: 1px solid var(--vreq-accent);
+  border-radius: 999px;
+
+  background: var(--vreq-accent);
+  color: #fff;
+
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: background-color 0.2s ease;
+}
+
+.vreq-actions a:hover {
+  background: #873e29;
+  border-color: #873e29;
+  text-decoration: none;
+}
+
+body[data-theme="darkTheme"] .vreq-actions a {
+  color: #30241f;
+}
+
+body[data-theme="darkTheme"] .vreq-actions a:hover {
+  background: #ffc0a5;
+  border-color: #ffc0a5;
+}
+
+/* ==================================
+   Project overview
+   ================================== */
+
+.vreq-overview {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+
+  margin: 1.5rem 0 0;
+  text-align: left;
+}
+
+.vreq-overview dt {
+  color: var(--vreq-chocolate);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+
+  margin-bottom: 0.5rem;
+}
+
+.vreq-overview dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+/* ==================================
+   Section layout
+   ================================== */
+
+.vreq-wrapper .vreq-section {
+  margin: 0;
+  padding: 2rem 0;
+}
+
+.vreq-wrapper .vreq-question {
+  font-weight: 600;
+  margin-top: 1.25rem;
+}
+
+/* ==================================
+   Product decisions
+   ================================== */
+
+.vreq-decisions {
+  counter-reset: vreq-decision;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+
+  margin-top: 1.5rem;
+}
+
+.vreq-decision {
+  counter-increment: vreq-decision;
+  padding-top: 0.75rem;
+}
+
+.vreq-decision > h3::before {
+  content: counter(vreq-decision, decimal-leading-zero);
+  display: block;
+
+  font:
+    600 2.1rem "Outfit",
+    sans-serif;
+  color: var(--vreq-number);
+
+  margin-bottom: 0.35rem;
+}
+
+.vreq-wrapper .vreq-decision > h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  margin-bottom: 0.75rem;
+}
+
+.vreq-decision > p {
+  max-width: var(--vreq-prose-width);
+}
+
+/* ==================================
+   Screenshots and galleries
+   ================================== */
+
+.vreq-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.vreq-gallery-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.vreq-shot {
+  margin: 0;
+  min-width: 0;
+}
+
+.vreq-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  border: 1px solid var(--vreq-border);
+  border-radius: 12px;
+
+  box-shadow: 0 6px 20px var(--vreq-shadow);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.vreq-shot a {
+  display: block;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.vreq-shot figcaption,
+.vreq-wrapper .vreq-caption {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--vreq-muted);
+
+  margin-top: 0.65rem;
+  text-align: left;
+}
+
+/* ==================================
+   Haptics process
+   ================================== */
+
+.vreq-process {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+
+  margin-top: 1.75rem;
+}
+
+.vreq-process-text {
+  padding-top: 0.25rem;
+}
+
+.vreq-wrapper .vreq-process-text p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.vreq-wrapper .vreq-source {
+  color: var(--vreq-muted);
+  font-size: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+/* ==================================
+   Experimental conditions
+   ================================== */
+
+.vreq-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+
+  margin: 1.5rem 0 2rem;
+}
+
+.vreq-mode {
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: var(--vreq-panel);
+
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.vreq-wrapper .vreq-mode h3 {
+  color: var(--vreq-chocolate);
+  font-size: 1.15rem;
+  margin-bottom: 0.65rem;
+}
+
+.vreq-wrapper .vreq-mode p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.vreq-wrapper .vreq-study-note {
+  color: var(--vreq-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+
+  margin-top: 1.25rem;
+}
+
+/* ==================================
+   Research findings
+   ================================== */
+
+.vreq-wrapper .vreq-findings {
+  list-style: none;
+  padding: 0 0 0 2rem;
+  margin: 1.5rem 0 2rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.vreq-findings li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+}
+
+.vreq-findings li > span {
+  flex-shrink: 0;
+  font-size: 1.15rem;
+}
+
+.vreq-findings li strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+/* ==================================
+   Expandable study charts
+   ================================== */
+
+.vreq-study-charts {
+  margin-top: 1.75rem;
+  border-radius: 12px;
+  background: var(--vreq-panel);
+}
+
+.vreq-study-charts summary {
+  padding: 1rem 1.25rem;
+
+  cursor: pointer;
+
+  color: var(--vreq-chocolate);
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.vreq-study-charts summary:hover {
+  background: var(--vreq-panel-hover);
+}
+
+.vreq-chart-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  padding: 0.5rem 1.25rem 1.25rem;
+}
+
+.vreq-chart-content .vreq-caption {
+  margin-top: 0;
+}
+
+/* ==================================
+   Key takeaway
+   ================================== */
+
+.vreq-takeaway {
+  margin-top: 2rem;
+  padding: 1.5rem;
+
+  border-radius: 12px;
+  background: var(--vreq-panel);
+}
+
+.vreq-wrapper .vreq-takeaway h3 {
+  color: var(--vreq-chocolate);
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+
+/* ==================================
+   Next steps
+   ================================== */
+
+.vreq-wrapper .vreq-next-steps {
+  list-style-type: decimal;
+  padding-left: 2.5rem;
+  margin: 1.25rem 0 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.vreq-next-steps li {
+  display: list-item;
+  padding-left: 0.4rem;
+}
+
+.vreq-next-steps li::marker {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* ==================================
+   Footer
+   ================================== */
+
+.vreq-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  padding: 2.5rem 0 4rem;
+}
+
+.vreq-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding: 0.65rem 1.15rem;
+
+  border: 1px solid var(--vreq-border);
+  border-radius: 999px;
+  background: var(--vreq-panel);
+
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--vreq-chocolate);
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.vreq-back:hover {
+  background: var(--vreq-panel-hover);
+  text-decoration: none;
+}
+
+/* ==================================
+   Hover interactions
+   ================================== */
+
+@media (hover: hover) {
+  .vreq-shot img:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px var(--vreq-shadow);
   }
-  
-  .vreq-wrapper section {
-    margin-bottom: 3rem;
+
+  .vreq-shot a:hover {
+    cursor: zoom-in;
   }
-  
-  .vreq-wrapper h1 {
-    font-size: 2rem;
-    margin-bottom: 2rem;
-    font-weight: 700;
+
+  .vreq-mode:hover {
+    transform: translateY(-3px);
+    background: var(--vreq-panel-hover);
+    box-shadow: 0 6px 18px var(--vreq-shadow);
   }
-  
-  .vreq-wrapper h2 {
-    font-size: 1.4rem;
-    margin-top: 2.5rem;
-    margin-bottom: 1.2rem;
-    font-weight: 600;
-    border-bottom: 2px solid #000000;
-    padding-bottom: 0.4rem;
+
+  .vreq-back:hover {
+    transform: translateX(-3px);
   }
-  
-  .vreq-wrapper p {
-    margin-bottom: 1.2rem;
+}
+
+.vreq-wrapper a:focus-visible,
+.vreq-wrapper summary:focus-visible {
+  outline: 2px solid var(--vreq-accent);
+  outline-offset: 4px;
+}
+
+/* ==================================
+   Animation
+   ================================== */
+
+@keyframes vreqEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
-  
-  .vreq-wrapper ul {
-    padding-left: 1.5rem;
-    margin-bottom: 2rem;
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  
-  .vreq-wrapper li {
-    margin-bottom: 0.7rem;
+}
+
+/* ==================================
+   Responsive layout
+   ================================== */
+
+@media (max-width: 720px) {
+  .vreq-overview,
+  .vreq-modes,
+  .vreq-gallery-pair,
+  .vreq-process {
+    grid-template-columns: 1fr;
   }
-  
-  .vreq-wrapper strong {
-    font-weight: 600;
-  }
-  
-  /* 📸 Carousel Styling */
-  
-  .eq-carousel {
-    margin-bottom: 2rem;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
-  }
-  
-  .carousel .slide img {
-    max-height: 450px;
-    object-fit: contain;
-  }
-  
-  
-  .carousel .slide img:hover {
-    transform: scale(1.015);
-  }
-  
-  
-  .vr-image {
-    display: block;
-    margin: 2rem auto;
-    max-width: 100%;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  }
-  
-  /* 📊 Chart Layout */
-  
-  .chart-grid {
-    display: flex;
+
+  .vreq-overview {
     gap: 1rem;
-    margin-top: 2rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    flex-direction: column;
   }
-  
-  .chart-grid p {
-    text-align: left;
-    margin: 0.5rem 0 0.8rem 0;
-    padding: 0;
-    font-size: 0.95rem;
-    color: #444;
+
+  .vreq-process {
+    gap: 1.25rem;
   }
-  
-  .chart-grid img {
-    max-width: 100%;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  .vreq-wrapper .vreq-section {
+    padding: 1.5rem 0;
   }
-    
-  .chart-grid:first-of-type {
-    flex-direction: row;
+
+  .vreq-decisions {
+    gap: 2rem;
   }
-  
-  .chart-grid:first-of-type img {
-    width: calc(50% - 0.5rem);
+
+  .vreq-wrapper .vreq-findings {
+    padding-left: 0.75rem;
   }
-  
-  
-  .chart-grid.row-2 img,
-  .chart-grid.row-3 img {
-    width: 100%;
-    margin-top: 1.2rem;
+
+  .vreq-wrapper .vreq-next-steps {
+    padding-left: 1.5rem;
   }
-  
-  
-  @media (max-width: 768px) {
-    .chart-grid:first-of-type {
-      flex-direction: column;
-    }
-  
-    .chart-grid:first-of-type img {
-      width: 100%;
-    }
+
+  .vreq-mode,
+  .vreq-takeaway {
+    padding: 1.1rem;
   }
-  
-  @media (max-width: 600px) {
-    .vreq-wrapper {
-      padding: 1.25rem;
-      font-size: 1rem;
-    }
-  
-    .vreq-wrapper h1 {
-      font-size: 1.6rem;
-    }
-  
-    .vreq-wrapper h2 {
-      font-size: 1.2rem;
-    }
+
+  .vreq-chart-content {
+    padding: 0.5rem 0.85rem 0.85rem;
   }
-  
+}
+
+/* ==================================
+   Reduced motion
+   ================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .vreq-hero {
+    animation: none;
+  }
+
+  .vreq-shot img,
+  .vreq-mode,
+  .vreq-back,
+  .vreq-study-charts summary {
+    transition: none;
+  }
+
+  .vreq-shot img:hover,
+  .vreq-mode:hover,
+  .vreq-back:hover {
+    transform: none;
+  }
+}
+
+/* ==================================
+   Seismic title interaction
+   ================================== */
+
+.vreq-title {
+  position: relative;
+}
+
+.vreq-title-text {
+  display: inline-block;
+}
+
+.vreq-seismic-wave {
+  position: absolute;
+  top: calc(100% - 0.3rem);
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(85%, 600px);
+  height: 1.3rem;
+
+  pointer-events: none;
+  opacity: 0;
+}
+
+.vreq-seismic-wave::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: var(--vreq-accent);
+
+  clip-path: polygon(
+    0% 48%,
+    15% 48%,
+    20% 42%,
+    24% 57%,
+    28% 30%,
+    32% 72%,
+    36% 8%,
+    40% 90%,
+    44% 18%,
+    48% 82%,
+    52% 30%,
+    56% 66%,
+    60% 40%,
+    64% 58%,
+    68% 44%,
+    73% 51%,
+    80% 48%,
+    100% 48%,
+    100% 54%,
+    80% 54%,
+    73% 57%,
+    68% 50%,
+    64% 64%,
+    60% 46%,
+    56% 72%,
+    52% 36%,
+    48% 88%,
+    44% 24%,
+    40% 96%,
+    36% 14%,
+    32% 78%,
+    28% 36%,
+    24% 63%,
+    20% 48%,
+    15% 54%,
+    0% 54%
+  );
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .vreq-title:hover .vreq-seismic-wave {
+    animation: vreqSeismicTrace 1.8s ease-in-out both;
+  }
+
+  .vreq-title:hover .vreq-title-text {
+    animation: vreqTremor 0.65s ease-in-out 0.35s both;
+  }
+}
+
+@keyframes vreqSeismicTrace {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  10% {
+    opacity: 0.85;
+  }
+
+  65% {
+    opacity: 0.85;
+    clip-path: inset(0 0 0 0);
+  }
+
+  80% {
+    opacity: 0.85;
+    clip-path: inset(0 0 0 0);
+  }
+
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes vreqTremor {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  15% {
+    transform: translate(-1px, 0);
+  }
+  30% {
+    transform: translate(2px, -1px);
+  }
+  45% {
+    transform: translate(-2px, 1px);
+  }
+  60% {
+    transform: translate(1.5px, 0);
+  }
+  75% {
+    transform: translate(-1px, 0);
+  }
+  90% {
+    transform: translate(0.5px, 0);
+  }
+}
