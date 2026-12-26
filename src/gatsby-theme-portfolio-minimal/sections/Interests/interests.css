@@ -1,3 +1,7 @@
+/* ==============================
+   Toolkit grid
+   ============================== */
+
 .Interests {
   --wave-size: 3600px;
 
@@ -37,7 +41,7 @@
 
   padding: 1rem;
   border-radius: var(--border-radius);
-  border: 3.5px solid rgba(101, 57, 36, 0.5);
+  border: 3.5px solid rgba(93, 49, 29, 0.4);
 
   color: #0b0b0b;
   font-size: 0.875rem;
@@ -71,7 +75,7 @@
     calc(0px - var(--tile-y, 0px));
 
   background-origin: border-box;
-  background-clip: padding-box;
+  background-clip: border-box;
 }
 
 .Interest:hover {

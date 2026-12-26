@@ -96,8 +96,15 @@ const objectives = [
 const decisions = [
   {
     title: "Balancing relevance with discovery",
-    description:
-      "We designed a recommendation system that ranks events based on student interests, friend activity, and feedback from past events. The Try Something New feature complements personalization by encouraging students to explore unfamiliar experiences.",
+    description: (
+      <>
+        Students struggled to find <u>events relevant to their interests</u>. We
+        designed a recommendation system that ranks events based on student
+        interests, friend activity, and feedback from past events. The Try
+        Something New feature encourages exploration beyond their usual
+        preferences.
+      </>
+    ),
     images: [
       {
         src: "/images/CanGo/1.png",
@@ -114,8 +121,14 @@ const decisions = [
   {
     title: "Making discovery social",
     overlay: true,
-    description:
-      "We incorporated friend lists, attendance tracking, invitations, and opt-in matching to help students coordinate plans and form new connections through shared interests.",
+    description: (
+      <>
+        Students wanted to know <u>who else was attending</u> before deciding
+        whether to go. We introduced friend lists, attendance tracking,
+        invitations, and opt-in matching to help students coordinate plans and
+        form new connections through shared interests.
+      </>
+    ),
     images: [
       {
         src: "/images/CanGo/5.png",
@@ -131,8 +144,14 @@ const decisions = [
   },
   {
     title: "From discovery to attendance",
-    description:
-      "Event details, RSVPs, personal event history, and Google Calendar integration bring the steps involved in planning to attend an event into one experience.",
+    description: (
+      <>
+        Interesting events were often forgotten after discovery. Integrated
+        event details, RSVPs, personal event history, and Google Calendar
+        synchronization help students{" "}
+        <u>turn initial interest into concrete plans</u>.
+      </>
+    ),
     images: [
       {
         src: "/images/CanGo/4.png",
@@ -144,8 +163,14 @@ const decisions = [
   {
     title: "Empowering event organizers",
     overlay: true,
-    description:
-      "We enabled students and organizations to publish and categorize their own events, helping smaller communities reach relevant audiences without relying exclusively on university communications.",
+    description: (
+      <>
+        Smaller student organizations struggled to reach new audiences. We
+        enabled students and organizations to{" "}
+        <u>publish and categorize their own events</u>, giving them an
+        alternative to traditional university communications.
+      </>
+    ),
     images: [
       {
         src: "/images/CanGo/10.png",
@@ -285,8 +310,10 @@ export default function CanGo() {
               <h2>Product Strategy</h2>
 
               <p>
-                We distilled these findings into three core product objectives
-                that guided feature prioritization and design.
+                We distilled our interview findings into three core product
+                objectives that guided feature prioritization and design, with
+                privacy and ease of planning informing decisions throughout the
+                experience.
               </p>
             </div>
 
@@ -349,10 +376,10 @@ export default function CanGo() {
                 <h2>Designing for Trust</h2>
 
                 <p>
-                  Sharing attendance plans and connecting with other students
-                  requires trust. We restricted access to Brown and RISD email
-                  addresses through Clerk authentication and limited visibility
-                  of RSVP activity and event history to friends.
+                  Students wanted <u>control over who could see their plans</u>.
+                  We restricted access to Brown and RISD email addresses through
+                  Clerk authentication and limited visibility of RSVP activity
+                  and event history to friends.
                 </p>
               </div>
 
@@ -364,6 +391,27 @@ export default function CanGo() {
             </div>
           </section>
 
+          {/* OUTCOME & TAKEAWAYS */}
+
+          <section className="cango-section">
+            <div className="cango-prose">
+              <h2>Outcome &amp; Takeaways</h2>
+
+              <p>
+                We built a working prototype that takes students from
+                discovering an event to coordinating with friends, RSVPing, and
+                adding it to their calendar within one platform.
+              </p>
+
+              <p>
+                A key takeaway from our interviews was that{" "}
+                <u>event discovery alone wasn't enough</u>. Students also needed
+                the social context to decide whether to attend and a convenient
+                way to follow through on those plans.
+              </p>
+            </div>
+          </section>
+
           {/* NEXT STEPS */}
 
           <section className="cango-section">
@@ -371,9 +419,8 @@ export default function CanGo() {
               <h2>What's Needed Before Launch</h2>
 
               <p>
-                Our working prototype brings together personalized discovery,
-                social coordination, and event publishing. There are several
-                areas I would prioritize before a wider launch.
+                Before opening CanGo to the wider campus community, I'd
+                prioritize four areas:
               </p>
             </div>
 
