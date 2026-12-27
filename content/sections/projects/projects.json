@@ -2,27 +2,27 @@
   "projects": [
     {
       "visible": true,
-      "category": "📅 EVENTS APP",
-      "title": "CanGo",
-      "description": "Campus events often get lost in emails and newsletters. CanGo helps Brown and RISD students discover events through personalized recommendations based on their interests, past ratings, and which friends are attending.",
-      "tags": ["React", "HTML/CSS", "Java", "Typescript", "Clerk Auth", "Playwright Testing", "JUnit Testing"],
+      "category": "🎨 UI/UX + CREATIVE DIRECTION",
+      "title": "Hack@Brown 2025 – 2027",
+      "description": "How do you give a hackathon its own personality? As Hack@Brown's design lead, I oversee the creative direction, and turn each annual theme into a cohesive visual identity across web, social media, and illustrated 2D and 3D assets.",
+      "tags": ["Figma", "Illustrator", "Blender", "Animation", "Visual Storytelling"],
       "image": {
-        "src": "../../images/projects/homepage.png",
-        "alt": "CanGo Events App",
-        "linkTo": "/cango"
+        "src": "../../images/projects/hab.png",
+        "alt": "Hack@Brown 2025 Website",
+        "linkTo": "/hackatbrown"
       },
       "links": [
         {
-          "type": "github",
-          "url": "https://github.com/Skitty1238/CanGo"
+          "type": "external",
+          "url": "/hackatbrown"
         },
         {
           "type": "figma",
-          "url": "https://www.figma.com/design/mzuq9gmke7iAjvfS4J8QGy/CanGo?node-id=0-1&p=f"
+          "url": "https://www.figma.com/design/ogqji3s78QfxixyHvR9QcH/H-B-2025?node-id=170-51&p=f"
         },
         {
-          "type": "external",
-          "url": "/cango"
+          "type": "instagram",
+          "url": "https://www.instagram.com/hackatbrown/"
         }
       ]
     },
@@ -50,27 +50,49 @@
     },
     {
       "visible": true,
-      "category": "🎨 UI/UX + CREATIVE DIRECTION",
-      "title": "Hack@Brown 2025 – 2027",
-      "description": "How do you give a hackathon its own personality? As Hack@Brown's design lead, I oversee the creative direction, and turn each annual theme into a cohesive visual identity across web, social media, and illustrated 2D and 3D assets.",
-      "tags": ["Figma", "Illustrator", "Blender", "Animation", "Visual Storytelling"],
+      "category": "📅 EVENTS APP",
+      "title": "CanGo",
+      "description": "Campus events often get lost in emails and newsletters. CanGo helps Brown and RISD students discover events through personalized recommendations based on their interests, past ratings, and which friends are attending.",
+      "tags": ["React", "HTML/CSS", "Java", "Typescript", "Clerk Auth", "Playwright Testing", "JUnit Testing"],
       "image": {
-        "src": "../../images/projects/hab.jpeg",
-        "alt": "Hack@Brown 2025 Website",
-        "linkTo": "https://hackatbrown.org/"
+        "src": "../../images/projects/homepage.png",
+        "alt": "CanGo Events App",
+        "linkTo": "/cango"
       },
       "links": [
         {
-          "type": "external",
-          "url": "https://hackatbrown.org/"
+          "type": "github",
+          "url": "https://github.com/Skitty1238/CanGo"
         },
         {
           "type": "figma",
-          "url": "https://www.figma.com/design/ogqji3s78QfxixyHvR9QcH/H-B-2025?node-id=170-51&p=f"
+          "url": "https://www.figma.com/design/mzuq9gmke7iAjvfS4J8QGy/CanGo?node-id=0-1&p=f"
         },
         {
-          "type": "instagram",
-          "url": "https://www.instagram.com/hackatbrown/"
+          "type": "external",
+          "url": "/cango"
+        }
+      ]
+    },
+    {
+      "visible": true,
+      "category": "🥽 AUGMENTED REALITY",
+      "title": "Haptic Earthquake Visualization",
+      "description": "I built an AR experience that makes earthquake data tangible through spatial visualization and tactile feedback. A comparative user study explored how immersion and haptics influence engagement, comprehension, and recall.",
+      "tags": ["Unity XR", "Meta Haptics Studio", "C#", "Data Visualization"],
+      "image": {
+        "src": "../../images/projects/vr2.jpg",
+        "alt": "VR Earthquake Visualization",
+        "linkTo": "/vrearthquake"
+      },
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/Skitty1238/AREarthquake"
+        },
+        {
+          "type": "external",
+          "url": "/vrearthquake"
         }
       ]
     },
@@ -101,28 +123,6 @@
         {
           "type": "drive",
           "url": "https://colab.research.google.com/drive/1uTbR-jpk803BG8qDtaDM_75Gg5bguYw3#scrollTo=l-IHIR5HoYWw"
-        }
-      ]
-    },
-    {
-      "visible": true,
-      "category": "🥽 AUGMENTED REALITY",
-      "title": "Haptic Earthquake Visualization",
-      "description": "I built an AR experience that makes earthquake data tangible through spatial visualization and tactile feedback. A comparative user study explored how immersion and haptics influence engagement, comprehension, and recall.",
-      "tags": ["Unity XR", "Meta Haptics Studio", "C#", "Data Visualization"],
-      "image": {
-        "src": "../../images/projects/vr2.jpg",
-        "alt": "VR Earthquake Visualization",
-        "linkTo": "/vrearthquake"
-      },
-      "links": [
-        {
-          "type": "github",
-          "url": "https://github.com/Skitty1238/AREarthquake"
-        },
-        {
-          "type": "external",
-          "url": "/vrearthquake"
         }
       ]
     },
