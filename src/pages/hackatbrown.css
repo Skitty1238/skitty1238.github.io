@@ -1,0 +1,1013 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+
+/* ==================================
+   Page foundation
+   ================================== */
+
+.hab-wrapper {
+  --hab-accent: #147e9d;
+  --hab-accent-hover: #10647d;
+  --hab-button-text: #ffffff;
+
+  --hab-text: #30241f;
+  --hab-muted: #75635a;
+  --hab-chocolate: #986e54;
+
+  --hab-border: rgba(83, 51, 35, 0.17);
+  --hab-panel: rgba(180, 122, 76, 0.08);
+  --hab-panel-hover: rgba(180, 122, 76, 0.15);
+  --hab-shadow: rgba(70, 35, 20, 0.09);
+
+  --hab-prose-width: 960px;
+
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+
+  color: var(--hab-text);
+  box-sizing: border-box;
+}
+
+body[data-theme="darkTheme"] .hab-wrapper {
+  --hab-accent: #89cfe2;
+  --hab-accent-hover: #b5e6f2;
+  --hab-button-text: #103e50;
+
+  --hab-text: #f1e7de;
+  --hab-muted: #c4b2a5;
+  --hab-chocolate: #d0ac92;
+
+  --hab-border: rgba(240, 218, 198, 0.18);
+  --hab-panel: rgba(255, 230, 210, 0.07);
+  --hab-panel-hover: rgba(255, 230, 210, 0.12);
+  --hab-shadow: rgba(0, 0, 0, 0.26);
+}
+
+.hab-wrapper *,
+.hab-wrapper *::before,
+.hab-wrapper *::after {
+  box-sizing: border-box;
+}
+
+.hab-wrapper h1,
+.hab-wrapper h2,
+.hab-wrapper h3,
+.hab-wrapper h4,
+.hab-wrapper p {
+  margin: 0;
+  color: var(--hab-text);
+}
+
+.hab-wrapper p,
+.hab-wrapper li {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.hab-wrapper h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+
+.hab-wrapper h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+.hab-wrapper h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.hab-wrapper strong {
+  font-weight: 600;
+}
+
+.hab-wrapper .hab-section {
+  margin: 0;
+  padding: 2rem 0;
+}
+
+.hab-prose {
+  max-width: var(--hab-prose-width);
+}
+
+.hab-prose p + p,
+.hab-decision p + p,
+.hab-section > p + p {
+  margin-top: 0.9rem;
+}
+
+/* ==================================
+   Hero
+   ================================== */
+
+.hab-hero {
+  text-align: center;
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: 1.5rem;
+
+  animation: habEnter 0.65s ease-out both;
+}
+
+.hab-wrapper .hab-title {
+  position: relative;
+  display: inline-block;
+
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+
+  color: var(--hab-accent);
+  margin-bottom: 1rem;
+}
+
+.hab-wrapper .hab-tagline {
+  max-width: 900px;
+
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+
+  margin: 0 auto;
+}
+
+/* ==================================
+   Buttons
+   ================================== */
+
+.hab-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  margin: 1.5rem 0 2.5rem;
+}
+
+.hab-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.65rem 1.15rem;
+
+  border: 1px solid var(--hab-accent);
+  border-radius: 999px;
+
+  background: var(--hab-accent);
+  color: var(--hab-button-text);
+
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hab-actions a:hover {
+  background: var(--hab-accent-hover);
+  border-color: var(--hab-accent-hover);
+  text-decoration: none;
+}
+
+/* ==================================
+   Project overview
+   ================================== */
+
+.hab-overview {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+
+  text-align: left;
+  margin: 1.5rem 0 0;
+}
+
+.hab-overview dt {
+  color: var(--hab-chocolate);
+
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+
+  margin-bottom: 0.5rem;
+}
+
+.hab-overview dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+/* ==================================
+   Design decisions
+   ================================== */
+
+.hab-decisions {
+  counter-reset: hab-decision;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+
+  margin-top: 1.5rem;
+}
+
+.hab-decision {
+  counter-increment: hab-decision;
+  padding-top: 0.75rem;
+}
+
+.hab-decision > h3::before {
+  content: counter(hab-decision, decimal-leading-zero);
+  display: block;
+
+  font:
+    600 2.1rem "Outfit",
+    sans-serif;
+  color: var(--hab-chocolate);
+
+  margin-bottom: 0.35rem;
+}
+
+.hab-wrapper .hab-decision > h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  margin-bottom: 0.75rem;
+}
+
+.hab-decision > p {
+  max-width: var(--hab-prose-width);
+}
+
+.hab-decision > .hab-shot,
+.hab-decision > .hab-gallery,
+.hab-decision > .hab-demo {
+  margin-top: 1.5rem;
+}
+
+.hab-gallery + p,
+.hab-shot + p {
+  margin-top: 1.25rem;
+}
+
+/* ==================================
+   Image galleries
+   ================================== */
+
+.hab-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.hab-gallery-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hab-gallery-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hab-shot {
+  margin: 0;
+  min-width: 0;
+}
+
+.hab-shot a {
+  display: block;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.hab-shot img {
+  display: block;
+  width: 100%;
+
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+
+  border: 1px solid var(--hab-border);
+  border-radius: 12px;
+
+  box-shadow: 0 6px 20px var(--hab-shadow);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Portrait frames for sketch, lo-fi and hi-fi */
+
+.hab-gallery-three .hab-shot img {
+  aspect-ratio: 4 / 5;
+}
+
+.hab-shot figcaption,
+.hab-demo figcaption {
+  margin: 0.65rem 0 0;
+
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--hab-muted);
+
+  text-align: left;
+}
+
+.hab-shot,
+.hab-demo {
+  margin: 0;
+  min-width: 0;
+}
+
+.hab-demo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--hab-border);
+  box-shadow: 0 6px 20px var(--hab-shadow);
+}
+
+.hab-demo-frame video {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  border: none;
+  box-shadow: none;
+}
+
+.hab-hero .hab-demo-frame {
+  aspect-ratio: 2 / 1;
+}
+
+.hab-motion-demo {
+  margin-top: 1.5rem;
+}
+
+.hab-motion-demo video {
+  object-position: right bottom;
+}
+
+/* ==================================
+   Screenshot placeholders
+   ================================== */
+
+.hab-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  padding: 1.5rem;
+
+  background: var(--hab-panel);
+  border: 1px dashed var(--hab-border);
+  border-radius: 12px;
+
+  text-align: center;
+  color: var(--hab-muted);
+  font-size: 0.9rem;
+}
+
+.hab-placeholder small {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.hab-gallery-three .hab-placeholder {
+  aspect-ratio: 4 / 5;
+}
+
+/* ==================================
+   Tradeoffs
+   ================================== */
+
+.hab-wrapper .hab-tradeoffs {
+  padding-left: 2.5rem;
+  margin: 1.25rem 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+
+  list-style-type: disc;
+}
+
+/* ==================================
+   Leadership cards
+   ================================== */
+
+.hab-principles {
+  counter-reset: hab-principle;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+
+  margin-top: 1.5rem;
+}
+
+.hab-principle {
+  counter-increment: hab-principle;
+
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: var(--hab-panel);
+
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hab-principle h3::before {
+  content: counter(hab-principle, decimal-leading-zero);
+  display: block;
+
+  font:
+    600 1.8rem "Outfit",
+    sans-serif;
+  color: var(--hab-chocolate);
+
+  margin-bottom: 0.5rem;
+}
+
+.hab-wrapper .hab-principle h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.65rem;
+}
+
+.hab-wrapper .hab-principle p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.hab-wrapper .hab-leadership-note {
+  margin-top: 1.25rem;
+}
+
+.hab-outcome-actions {
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
+
+/* ==================================
+   Footer
+   ================================== */
+
+.hab-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  padding: 2.5rem 0 4rem;
+}
+
+.hab-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding: 0.65rem 1.15rem;
+
+  border: 1px solid var(--hab-border);
+  border-radius: 999px;
+
+  background: var(--hab-panel);
+  color: var(--hab-chocolate);
+
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hab-back:hover {
+  background: var(--hab-panel-hover);
+  text-decoration: none;
+}
+
+/* ==================================
+   Hover interactions
+   ================================== */
+
+@media (hover: hover) {
+  .hab-shot a:hover img {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px var(--hab-shadow);
+    cursor: zoom-in;
+  }
+
+  .hab-principle:hover {
+    transform: translateY(-3px);
+    background: var(--hab-panel-hover);
+    box-shadow: 0 6px 18px var(--hab-shadow);
+  }
+
+  .hab-back:hover {
+    transform: translateX(-3px);
+  }
+
+  .hab-actions a:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.hab-wrapper a:focus-visible {
+  outline: 2px solid var(--hab-accent);
+  outline-offset: 4px;
+}
+
+/* ==================================
+   Bubble title animation
+   ================================== */
+
+.hab-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hab-bubble {
+  position: absolute;
+  bottom: 5%;
+
+  width: var(--size, 16px);
+  height: var(--size, 16px);
+  left: var(--left, 50%);
+
+  border-radius: 50%;
+  border: 1px solid rgba(73, 172, 207, 0.6);
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(255, 255, 255, 0.95),
+    rgba(117, 201, 228, 0.22) 30%,
+    rgba(25, 133, 175, 0.13) 70%,
+    rgba(25, 133, 175, 0.38)
+  );
+
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.5);
+  opacity: 0;
+}
+
+.hab-bubble:nth-child(1) {
+  --left: 8%;
+  --size: 20px;
+  --drift: -20px;
+  --delay: 0s;
+}
+
+.hab-bubble:nth-child(2) {
+  --left: 24%;
+  --size: 12px;
+  --drift: 14px;
+  --delay: 0.15s;
+}
+
+.hab-bubble:nth-child(3) {
+  --left: 40%;
+  --size: 26px;
+  --drift: -18px;
+  --delay: 0.3s;
+}
+
+.hab-bubble:nth-child(4) {
+  --left: 55%;
+  --size: 15px;
+  --drift: 20px;
+  --delay: 0.1s;
+}
+
+.hab-bubble:nth-child(5) {
+  --left: 72%;
+  --size: 23px;
+  --drift: 25px;
+  --delay: 0.4s;
+}
+
+.hab-bubble:nth-child(6) {
+  --left: 92%;
+  --size: 13px;
+  --drift: 12px;
+  --delay: 0.25s;
+}
+
+.hab-bubble:nth-child(7) {
+  --left: 82%;
+  --size: 9px;
+  --drift: -15px;
+  --delay: 0.55s;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hab-title:hover .hab-bubble {
+    animation: habBubbleRise 1.6s ease-out var(--delay) both;
+  }
+}
+
+@keyframes habBubbleRise {
+  0% {
+    transform: translate(0, 10px) scale(0.65);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.9;
+  }
+
+  75% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translate(var(--drift), -110px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* ==================================
+   Entrance animation
+   ================================== */
+
+@keyframes habEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================================
+   Responsive layout
+   ================================== */
+
+@media (max-width: 720px) {
+  .hab-overview,
+  .hab-gallery-pair,
+  .hab-gallery-three,
+  .hab-principles {
+    grid-template-columns: 1fr;
+  }
+
+  .hab-overview {
+    gap: 1rem;
+  }
+
+  .hab-wrapper .hab-section {
+    padding: 1.5rem 0;
+  }
+
+  .hab-decisions {
+    gap: 2rem;
+  }
+
+  .hab-wrapper .hab-tradeoffs {
+    padding-left: 1.5rem;
+  }
+}
+
+/* ==================================
+   Reduced motion
+   ================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hab-hero {
+    animation: none;
+  }
+
+  .hab-shot img,
+  .hab-principle,
+  .hab-actions a,
+  .hab-back {
+    transition: none;
+  }
+
+  .hab-shot a:hover img,
+  .hab-principle:hover,
+  .hab-actions a:hover,
+  .hab-back:hover {
+    transform: none;
+  }
+}
+
+/* ==================================
+   Fanned 3D asset gallery
+   ================================== */
+
+.hab-asset-showcase {
+  margin: 1.5rem 0 2rem;
+}
+
+.hab-fan-scroll {
+  width: 100%;
+  container-type: inline-size;
+
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.hab-asset-fan {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+
+  height: clamp(180px, 37cqw, 400px);
+}
+
+/* Stable hover targets */
+
+.hab-fan-asset {
+  position: absolute;
+
+  left: var(--fan-x);
+  top: var(--fan-y);
+
+  width: var(--fan-hit);
+  height: 170px;
+
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+
+  transform: translate(-50%, -50%);
+
+  z-index: var(--fan-depth);
+  cursor: pointer;
+}
+
+/* The actual overlapping assets */
+
+.hab-fan-visual {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: calc(clamp(40px, 17cqw, 184px) * var(--asset-scale, 1) * 1.15);
+  height: calc(clamp(40px, 17cqw, 184px) * var(--asset-scale, 1) * 1.15);
+
+  transform: translate(-50%, -50%) rotate(var(--fan-tilt));
+
+  pointer-events: none;
+
+  transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.3, 1);
+}
+
+.hab-fan-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.14));
+
+  transition: filter 0.3s ease;
+}
+
+/* Lift selected asset above its neighbors */
+
+.hab-fan-asset.is-active {
+  z-index: 100;
+}
+
+.hab-fan-asset.is-active .hab-fan-visual {
+  transform: translate(
+      calc(-50% + var(--fan-shift, 0%)),
+      calc(-50% - clamp(30px, 5cqw, 55px))
+    )
+    rotate(0deg) scale(1.4);
+}
+
+.hab-fan-visual {
+  transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.hab-fan-asset.is-active img {
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.22));
+}
+
+/* Missing asset placeholders */
+
+.hab-asset-placeholder {
+  padding: 0.5rem;
+  border: 1px dashed var(--hab-border);
+  border-radius: 8px;
+
+  font-size: 0.8rem;
+  color: var(--hab-muted);
+}
+
+.hab-fan-asset:focus-visible {
+  outline: 2px solid var(--hab-accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* Dynamic asset name */
+
+.hab-fan-label {
+  text-align: center;
+  font-family: "Outfit", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--hab-chocolate);
+
+  min-height: 1.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.hab-wrapper .hab-caption {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--hab-muted);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .hab-fan-visual,
+  .hab-fan-visual img {
+    transition: none;
+  }
+
+  .hab-fan-asset.is-active .hab-fan-visual {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+/* ==================================
+   Impact metrics
+   ================================== */
+
+.hab-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+
+  margin: 3rem 0 1rem;
+  text-align: center;
+}
+
+.hab-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hab-metric strong {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--hab-accent);
+
+  transition: transform 0.25s ease;
+}
+
+.hab-metric span {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--hab-muted);
+}
+
+@media (hover: hover) {
+  .hab-metric:hover strong {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 520px) {
+  .hab-metrics {
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .hab-metric strong {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  .hab-metric span {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hab-metric strong {
+    transition: none;
+  }
+
+  .hab-metric:hover strong {
+    transform: none;
+  }
+}
+
+/* ==================================
+   Previous editions
+   ================================== */
+
+.hab-past-sites {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+
+  margin-top: 1.25rem;
+}
+
+.hab-past-site {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+
+  background: var(--hab-panel);
+  color: var(--hab-text);
+
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.hab-past-site span:last-child {
+  color: var(--hab-chocolate);
+  transition: transform 0.25s ease;
+}
+
+@media (hover: hover) {
+  .hab-past-site:hover {
+    background: var(--hab-panel-hover);
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+
+  .hab-past-site:hover span:last-child {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (max-width: 520px) {
+  .hab-past-sites {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hab-past-site,
+  .hab-past-site span:last-child {
+    transition: none;
+  }
+
+  .hab-past-site:hover,
+  .hab-past-site:hover span:last-child {
+    transform: none;
+  }
+}
