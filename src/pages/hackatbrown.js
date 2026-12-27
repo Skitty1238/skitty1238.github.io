@@ -60,17 +60,17 @@ function ProjectDemo({ file, alt, caption }) {
 }
 
 const oceanAssets = [
-  { name: "Lighthouse", file: "lighthouse.png", scale: 1.1 },
-  { name: "Coral Reef", file: "coral.png", scale: 0.85 },
-  { name: "Treasure Coin", file: "coin.png", scale: 0.5 },
-  { name: "Shark", file: "shark.png", scale: 0.85 },
-  { name: "Jellyfish", file: "jellyfish.png", scale: 0.85 },
-  { name: "Submarine", file: "submarine.png", scale: 1.2 },
-  { name: "Sailor Bear", file: "bear.png", scale: 1.25 },
-  { name: "Treasure Crown", file: "crown.png", scale: 0.72 },
-  { name: "Octopus", file: "octopus.png", scale: 0.85 },
-  { name: "Squid", file: "squid.png", scale: 0.95 },
-  { name: "Anglerfish", file: "anglerfish.png", scale: 0.95 },
+  { name: "Lighthouse", file: "lighthouse.webp", scale: 1.1 },
+  { name: "Coral Reef", file: "coral.webp", scale: 0.85 },
+  { name: "Treasure Coin", file: "coin.webp", scale: 0.5 },
+  { name: "Shark", file: "shark.webp", scale: 0.85 },
+  { name: "Jellyfish", file: "jellyfish.webp", scale: 0.85 },
+  { name: "Submarine", file: "submarine.webp", scale: 1.2 },
+  { name: "Sailor Bear", file: "bear.webp", scale: 1.25 },
+  { name: "Treasure Crown", file: "crown.webp", scale: 0.72 },
+  { name: "Octopus", file: "octopus.webp", scale: 0.85 },
+  { name: "Squid", file: "squid.webp", scale: 0.95 },
+  { name: "Anglerfish", file: "anglerfish.webp", scale: 0.95 },
 ];
 
 function FanAsset({ asset, index, count, active, onSelect, onHover }) {
